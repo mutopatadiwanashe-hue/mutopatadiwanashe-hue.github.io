@@ -1,0 +1,9 @@
+node_modules/
+**/node_modules/
+dist/
+*.ps1
+*before*
+*backup*
+*.bak
+shot.png
+.DS_Store

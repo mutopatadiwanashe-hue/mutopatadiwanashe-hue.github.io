@@ -1,0 +1,23 @@
+/* DM-SAMSUNG-HEADER */
+html body header#nav{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px 22px!important;padding:18px 5vw!important;background:#08090b!important;border-bottom:1px solid #22252b!important;color:#fff!important;backdrop-filter:none!important;box-shadow:none!important}
+html body header#nav .dm-brand{display:flex!important;align-items:center!important;gap:10px!important;color:#fff!important;text-decoration:none!important;font-family:system-ui,Arial,sans-serif!important;font-weight:700!important;font-size:14px!important;letter-spacing:3px!important}
+html body header#nav .dm-logo{font-size:18px!important}
+html body header#nav .dm-nav{display:flex!important;gap:22px!important;flex-wrap:wrap!important;margin-left:auto!important}
+html body header#nav .dm-nav a{color:#aaa!important;text-decoration:none!important;font-family:system-ui,Arial,sans-serif!important;font-size:11px!important;font-weight:400!important;letter-spacing:2px!important}
+html body header#nav .dm-nav a:hover,html body header#nav .dm-nav a.on{color:#fff!important}
+html body header#nav .basket-btn{color:#fff!important;background:transparent!important;border-color:#444!important}
+@media (max-width:760px){
+html body header#nav .dm-nav{order:3!important;width:100%!important;margin-left:0!important;gap:16px!important}
+html body header#nav .basket-btn{margin-left:auto!important}
+}/* DM-ACTIVE-LINK */
+html body header#nav .dm-nav a{color:#777!important;transition:color .2s!important}
+html body header#nav .dm-nav a:hover{color:#ddd!important}
+html body header#nav .dm-nav a.on{color:#fff!important;font-weight:700!important;border-bottom:2px solid #fff!important;padding-bottom:4px!important;text-shadow:0 0 12px rgba(255,255,255,.55)!important}/* DM-ACTIVE-LINK */
+html body header#nav .dm-nav a{color:#777!important;transition:color .2s!important}
+html body header#nav .dm-nav a:hover{color:#ddd!important}
+html body header#nav .dm-nav a.on{color:#fff!important;font-weight:700!important;border-bottom:2px solid #fff!important;padding-bottom:4px!important;text-shadow:0 0 12px rgba(255,255,255,.55)!important}/* DM-NO-OLD-HOME */
+html body header#nav .logo,html body header#nav .logo-dot,html body header#nav > a:not(.dm-brand){display:none!important}
+html body header#nav .dm-logo{display:inline-flex!important;width:22px!important;height:22px!important}
+html body header#nav .dm-logo svg{width:22px!important;height:22px!important;fill:#e11d2e!important}/* DM-NO-OLD-HOME */
+html body header#nav .logo,html body header#nav .logo-dot,html body header#nav > a:not(.dm-brand){display:none!important}
+html body header#nav .dm-logo{display:inline-flex!important;width:22px!important;height:22px!important}

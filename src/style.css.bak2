@@ -1,0 +1,983 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #cfd1d1;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#studio {
+  z-index: 0;
+}
+
+#phone {
+  z-index: 1;
+}
+
+#site-header {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 86px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  background: linear-gradient(to bottom, rgba(0,0,0,.42), transparent);
+}
+
+#site-header a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.brand {
+  font-size: 13px !important;
+  letter-spacing: 3px !important;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.desktop-nav a,
+.menu-link {
+  transition: opacity .25s ease;
+}
+
+.desktop-nav a:hover,
+.menu-link:hover {
+  opacity: .6;
+}
+
+.menu-link span {
+  margin-left: 8px;
+  font-size: 16px;
+}
+
+#scroll-space {
+  position: relative;
+  z-index: -1;
+  height: 500vh;
+}
+
+@media (max-width: 700px) {
+  #site-header {
+    height: 72px;
+    padding: 0 5%;
+  }
+
+  .desktop-nav {
+    gap: 12px;
+  }
+
+  .desktop-nav a {
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .brand {
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .menu-link {
+    display: none;
+  }
+}
+.basket-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.basket-link svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.basket-count {
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 850px) {
+  #site-header {
+    padding: 0 3%;
+  }
+
+  .desktop-nav {
+    gap: 12px;
+  }
+
+  .desktop-nav a {
+    font-size: 8px;
+  }
+
+  .basket-link {
+    gap: 5px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand {
+    display: none;
+  }
+
+  .desktop-nav {
+    gap: 9px;
+  }
+
+  .desktop-nav a {
+    font-size: 7px !important;
+  }
+
+  .basket-link span:nth-child(2) {
+    display: none;
+  }
+}
+.basket-link {
+  color: #ff7900 !important;
+}
+
+.basket-link svg {
+  stroke: #ff7900;
+}
+
+.basket-count {
+  border-color: #ff7900;
+  background: #ff7900;
+  color: #fff;
+}
+.brand-logo {
+  width: auto;
+  height: auto;
+  font-size: 27px;
+  line-height: 1;
+  stroke: none;
+  fill: none;
+}
+.brand-logo {
+  display: inline-block;
+  width: auto !important;
+  height: auto !important;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 30px !important;
+  line-height: 1;
+  color: initial;
+  -webkit-text-fill-color: initial;
+  filter: none;
+  stroke: none;
+}
+.brand-logo {
+  font-size: 17px !important;
+  width: auto !important;
+  height: auto !important;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.brand {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center !important;
+  justify-content: flex-start;
+  gap: 6px !important;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.brand-logo {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.brand span:last-child {
+  display: inline-block;
+  line-height: 1;
+  margin: 0;
+}
+
+/* =================================
+   DADZA MAFONI - GET THE HIGHLIGHTS
+================================= */
+
+#highlights {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  color: #fff;
+  background: #08090b;
+}
+
+.highlights-heading {
+  position: absolute;
+  z-index: 5;
+  top: 9%;
+  left: 9%;
+  pointer-events: none;
+}
+
+.highlights-heading p,
+.highlight-copy p {
+  color: #999;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.highlights-heading h1 {
+  margin: 12px 0;
+  font-size: clamp(30px, 5vw, 65px);
+  letter-spacing: -3px;
+  font-weight: 600;
+}
+
+.highlights-heading span {
+  color: #aaa;
+  font-size: 15px;
+}
+
+.highlights-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.highlights-track {
+  display: flex;
+  width: 400%;
+  height: 100%;
+}
+
+.highlight-panel {
+  position: relative;
+  flex: 0 0 25%;
+  width: 25%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 55% 55%, #292c32 0%, #111317 43%, #08090b 75%);
+}
+
+.device-pair {
+  position: absolute;
+  top: 53%;
+  left: 53%;
+  width: min(72vw, 850px);
+  height: 76%;
+  transform: translate(-50%, -50%);
+}
+
+.device {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 0.49;
+  border-radius: 48px;
+  border: 5px solid #777b83;
+  overflow: hidden;
+  box-shadow:
+    0 35px 90px rgba(0,0,0,.7),
+    inset 0 0 5px rgba(255,255,255,.4);
+}
+
+.device-back {
+  top: 0;
+  left: 15%;
+  transform: rotate(-9deg);
+  background: linear-gradient(145deg, #777c85, #272a30 65%, #111317);
+}
+
+.device-back::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 39px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(135deg, rgba(255,255,255,.12), transparent 45%);
+}
+
+.camera-island {
+  position: absolute;
+  top: 7%;
+  left: 7%;
+  width: 48%;
+  height: 24%;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #33373e, #101216);
+  border: 1px solid rgba(255,255,255,.16);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+}
+
+.camera-island i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #71849a, #11151d 55%, #050608 75%);
+  border: 3px solid #777d87;
+  box-shadow: 0 0 8px #000;
+}
+
+.camera-island i:last-child {
+  grid-column: 2;
+}
+
+.device-front {
+  top: 4%;
+  right: 13%;
+  transform: rotate(8deg);
+  background: #050505;
+  border-color: #a4a7ac;
+  padding: 8px;
+}
+
+.device-front::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32%;
+  height: 18px;
+  border-radius: 20px;
+  background: #050505;
+}
+
+.device-front video,
+.device-front img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 38px;
+  background: #111;
+}
+
+.highlight-copy {
+  position: absolute;
+  z-index: 4;
+  left: 9%;
+  bottom: 9%;
+}
+
+.highlight-copy p {
+  margin-bottom: 12px;
+}
+
+.highlight-copy h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 52px);
+  letter-spacing: -2px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  #highlights {
+    min-height: 620px;
+  }
+
+  .highlights-heading {
+    top: 12%;
+    left: 7%;
+  }
+
+  .highlights-heading h1 {
+    letter-spacing: -1px;
+  }
+
+  .device-pair {
+    top: 53%;
+    left: 50%;
+    width: 100vw;
+    height: 57%;
+  }
+
+  .device {
+    border-radius: 30px;
+    border-width: 4px;
+  }
+
+  .device-back {
+    left: 9%;
+  }
+
+  .device-front {
+    right: 9%;
+    padding: 5px;
+  }
+
+  .camera-island {
+    padding: 7px;
+    gap: 5px;
+  }
+
+  .highlight-copy {
+    left: 7%;
+    bottom: 8%;
+  }
+}
+
+#highlights { background: #fff !important; color: #111 !important; }
+.highlight-panel { background: #fff !important; color: #111 !important; }
+.highlights-heading span, .highlight-copy p { color: #666 !important; }
+
+#highlights,
+.highlight-panel,
+.highlights-viewport {
+  background: #fff !important;
+}
+
+.highlight-media {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+}
+
+.highlight-media img,
+.highlight-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.highlight-copy {
+  color: #111 !important;
+}
+
+/* Video inside a centred rectangular frame */
+.highlight-panel:first-child {
+  background: #ffffff !important;
+}
+
+.highlight-panel:first-child .highlight-media {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 7vw;
+  background: transparent !important;
+}
+
+.highlight-panel:first-child video {
+  width: 100%;
+  height: 75%;
+  object-fit: contain;
+  background: #e9e9ed;
+  border-radius: 12px;
+}
+
+/* Matching rectangular frames for all three pictures */
+.highlight-panel:not(:first-child) .highlight-media {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 7vw;
+  background: transparent !important;
+}
+
+.highlight-panel:not(:first-child) .highlight-media img {
+  width: 100%;
+  height: 75%;
+  object-fit: contain;
+  background: #e9e9ed;
+  border-radius: 12px;
+}
+
+/* Reduce spacing between highlights */
+.highlights-track {
+  gap: 0 !important;
+}
+
+.highlight-panel {
+  margin: 0 !important;
+  padding-left: 2vw !important;
+  padding-right: 2vw !important;
+}
+
+.highlight-media {
+  padding-left: 4vw !important;
+  padding-right: 4vw !important;
+}
+
+/* Remove inner rectangle backgrounds */
+.highlight-panel:first-child video,
+.highlight-panel:not(:first-child) .highlight-media img {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+/* Final alignment for all four highlights */
+#highlights {
+  background: #fff !important;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.highlights-heading {
+  z-index: 5;
+}
+
+.highlights-track {
+  display: flex;
+  width: 400%;
+  height: 100%;
+  gap: 0 !important;
+}
+
+.highlight-panel {
+  position: relative;
+  flex: 0 0 25%;
+  width: 25%;
+  height: 100%;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #fff !important;
+}
+
+.highlight-media {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 7vw 130px !important;
+  background: transparent !important;
+  box-sizing: border-box;
+}
+
+.highlight-media img,
+.highlight-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  background: transparent !important;
+  border: 0;
+  border-radius: 0 !important;
+}
+
+.highlight-copy {
+  position: absolute;
+  z-index: 3;
+  left: 7vw;
+  bottom: 45px;
+  color: #111 !important;
+}
+
+.highlight-copy p,
+.highlight-copy h2 {
+  color: #111 !important;
+}
+
+/* Align every highlight to the same starting position */
+.highlight-panel {
+  display: block !important;
+  position: relative !important;
+}
+
+.highlight-panel .highlight-media {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: 0 auto !important;
+}
+
+.highlight-panel .highlight-copy {
+  left: 7vw !important;
+  right: auto !important;
+  text-align: left !important;
+}
+
+
+/* Move first presentation video to the far left */
+.highlight-panel:first-child .highlight-media {
+  justify-content: flex-start !important;
+  padding-left: 0 !important;
+}
+
+.highlight-panel:first-child video {
+  margin-left: 0 !important;
+}
+
+
+/* Align video with the first heading */
+.highlight-panel:first-child .highlight-media {
+  padding-left: 7vw !important;
+  padding-right: 7vw !important;
+  justify-content: flex-start !important;
+}
+
+.highlight-panel:first-child video {
+  margin-left: 0 !important;
+}
+
+/* Correct first video alignment */
+.highlight-panel:first-child .highlight-media {
+  left: 7vw !important;
+  right: 7vw !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  justify-content: flex-start !important;
+}
+
+.highlight-panel:first-child video {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Final first highlight positioning */
+.highlight-panel:first-child .highlight-media {
+  left: 7vw !important;
+  right: 7vw !important;
+  width: auto !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  z-index: 1 !important;
+}
+
+.highlight-panel:first-child video {
+  width: 100% !important;
+  height: 65vh !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+}
+
+.highlights-heading {
+  left: 9% !important;
+  z-index: 5 !important;
+}
+
+.highlight-panel:first-child .highlight-copy {
+  left: 7vw !important;
+  z-index: 5 !important;
+}
+
+/* First highlight: keep text clear and video between the text areas */
+.highlight-panel:first-child .highlight-media {
+  position: absolute !important;
+  top: 27% !important;
+  bottom: 145px !important;
+  left: 7vw !important;
+  right: 7vw !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  z-index: 1 !important;
+}
+
+.highlight-panel:first-child video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+}
+
+.highlight-panel:first-child .highlight-copy {
+  z-index: 5 !important;
+  left: 7vw !important;
+  bottom: 45px !important;
+}
+
+.highlights-heading {
+  z-index: 6 !important;
+}
+
+/* Align video left edge exactly with 01 — THE EXPERIENCE */
+.highlight-panel:first-child .highlight-media {
+  left: 7vw !important;
+  right: 7vw !important;
+  top: 27% !important;
+  bottom: 145px !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.highlight-panel:first-child video {
+  margin-left: 0 !important;
+  object-position: left center !important;
+}
+
+/* Align all four media items to the same left ruler line */
+.highlight-panel .highlight-media {
+  left: 7vw !important;
+  right: 7vw !important;
+  width: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.highlight-panel .highlight-copy {
+  left: 7vw !important;
+}
+
+/* Apply the successful first-video layout to all four presentations */
+.highlight-panel .highlight-media {
+  position: absolute !important;
+  top: 27% !important;
+  bottom: 145px !important;
+  left: 7vw !important;
+  right: 7vw !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+.highlight-panel .highlight-media img,
+.highlight-panel .highlight-media video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.highlight-panel .highlight-copy {
+  left: 7vw !important;
+  bottom: 45px !important;
+}
+
+/* Remove black rectangle from the first video only */
+.highlight-panel:first-child .highlight-media video {
+  background: transparent !important;
+}
+
+/* Keep the video without a black rectangle */
+.highlight-panel:first-child .highlight-media video {
+  background: transparent !important;
+}
+
+/* Remove black backgrounds from all four media items */
+.highlight-panel .highlight-media img,
+.highlight-panel .highlight-media video {
+  background: transparent !important;
+}
+
+/* Remove extended panel backgrounds */
+.highlight-panel,
+.highlight-media {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+
+/* Rounded corners for the four media items */
+.highlight-panel .highlight-media img,
+.highlight-panel .highlight-media video {
+  border-radius: 24px !important;
+}
+
+/* Apply rounded corners to every highlight image and video */
+#highlights .highlight-media img,
+#highlights .highlight-media video {
+  border-radius: 28px !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round 28px) !important;
+}
+
+/* Reduce spacing between highlight presentations */
+#highlights .highlights-track {
+  gap: 0 !important;
+}
+
+#highlights .highlight-panel {
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Further reduce space between highlight media */
+#highlights .highlight-media {
+  right: 2vw !important;
+}
+
+/* Bring highlight presentations visually closer */
+#highlights .highlight-panel .highlight-media {
+  left: 7vw !important;
+  right: 0 !important;
+  width: auto !important;
+}
+
+/* Reduce horizontal gaps without changing media size */
+#highlights .highlight-panel .highlight-media {
+  left: 7vw !important;
+  right: 7vw !important;
+  transform: translateX(-2vw);
+}
+
+/* Keep equal spacing between all four presentations */
+#highlights .highlight-panel .highlight-media {
+  transform: translateX(-2vw) !important;
+}
+
+#highlights .highlight-panel:not(:first-child) .highlight-media {
+  margin-left: 0 !important;
+}
+
+/* FINAL HIGHLIGHT SPACING FIX */
+#highlights .highlights-track {
+  gap: 0 !important;
+}
+
+#highlights .highlight-panel .highlight-media {
+  left: 7vw !important;
+  right: 7vw !important;
+  width: auto !important;
+  transform: none !important;
+}
+
+#highlights .highlight-panel .highlight-media img,
+#highlights .highlight-panel .highlight-media video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+
+/* Bring presentations closer without resizing the media */
+#highlights .highlights-track {
+  width: 352vw !important;
+  gap: 0 !important;
+}
+
+#highlights .highlight-panel {
+  flex: 0 0 100vw !important;
+  width: 100vw !important;
+  margin-right: -12vw !important;
+}
+
+#highlights .highlight-panel:last-child {
+  margin-right: 0 !important;
+}
+
+/* Presentations closer together */
+#highlights .highlights-track { width: 340vw !important; }
+#highlights .highlight-panel { margin-right: -20vw !important; }
+#highlights .highlight-panel:last-child { margin-right: 0 !important; }
+
+/* Equal gaps between presentations (desktop) */
+@media (min-width: 701px) {
+  #highlights { --gap: 80px; }
+  #highlights .highlights-track { width: max-content !important; padding: 0 7vw !important; }
+  #highlights .highlight-panel { flex: 0 0 auto !important; width: auto !important; margin: 0 var(--gap) 0 0 !important; }
+  #highlights .highlight-panel:last-child { margin-right: 0 !important; }
+  #highlights .highlight-panel .highlight-media { position: static !important; margin: 27vh 0 0 !important; transform: none !important; }
+  #highlights .highlight-panel .highlight-media img,
+  #highlights .highlight-panel .highlight-media video { width: auto !important; height: calc(73vh - 145px) !important; }
+  #highlights .highlight-panel .highlight-copy { left: 0 !important; width: 100%; }
+  #highlights .highlight-copy h2 { font-size: 28px; }
+}
+
+/* Controls sit underneath the headings */
+#highlights #hl-controls { bottom: 8px; }
+#highlights .highlight-panel .highlight-copy { bottom: 68px !important; }
+
+.product-showcase { text-align: center; padding: 40px 20px; }
+.product-showcase img { max-width: 100%; height: auto; border-radius: 12px; }
+
+/* New white page below highlights */
+#next-page { width:100%; min-height:100vh; background:#fff; position:relative; }
+
+/* Clear transition into the next white page */
+#next-page { min-height:100vh; background:#fff; border-top:1px solid #e5e5e5; box-shadow:0 -18px 35px rgba(0,0,0,0.06); padding-top:100px; position:relative; }
+
+/* Silver background for the new page */
+#next-page { background:linear-gradient(135deg,#f4f4f4,#d9d9d9,#eeeeee) !important; border-top:1px solid #c8c8c8; }
+
+#next-page { display:flex; align-items:center; justify-content:center; }
+#next-page .next-page-picture { display:block; max-width:65%; max-height:75vh; width:auto; height:auto; object-fit:contain; }
+
+/* Match the page to the phone image background */
+#next-page { background:#1E1E22 !important; border-top:1px solid #1E1E22 !important; box-shadow:none !important; }
+
+/* Restore silver background */
+#next-page { background:linear-gradient(135deg,#f4f4f4,#d9d9d9,#eeeeee) !important; border-top:1px solid #c8c8c8 !important; box-shadow:0 -18px 35px rgba(0,0,0,0.06) !important; }

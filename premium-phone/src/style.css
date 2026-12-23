@@ -1,0 +1,2473 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #050505;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+.header {
+  height: 76px;
+  padding: 0 8%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(5,5,5,.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  z-index: 1000;
+}
+.brand {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.brand span {
+  color: #999;
+}
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 20px;
+  border: 1px solid #555;
+  border-radius: 30px;
+  background: #171717;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+.menu-button:hover,
+.menu-button.active {
+  background: white;
+  color: black;
+}
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.menu-icon i {
+  display: block;
+  width: 17px;
+  height: 1px;
+  background: currentColor;
+}
+.dropdown {
+  position: absolute;
+  right: 8%;
+  top: 88px;
+  width: 280px;
+  padding: 15px 22px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: .3s;
+}
+.dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.dropdown a {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 5px;
+  color: #eee;
+  text-decoration: none;
+  border-bottom: 1px solid #303030;
+}
+.dropdown a:last-child {
+  border-bottom: 0;
+}
+.dropdown a:hover {
+  color: #aaa;
+  padding-left: 12px;
+}
+.dropdown a span {
+  color: #777;
+  font-size: 11px;
+}
+.hero {
+  min-height: 100vh;
+  padding: 150px 8% 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 55%, #252525 0%, #101010 42%, #050505 78%);
+}
+.eyebrow {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+.hero h1 {
+  margin: 25px 0 18px;
+  font-size: clamp(48px, 8vw, 105px);
+  line-height: 1;
+  letter-spacing: -5px;
+  font-weight: 700;
+}
+.hero h1 span {
+  color: #888;
+}
+.description {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.explore {
+  margin-top: 30px;
+  padding: 15px 25px;
+  border: 1px solid #777;
+  border-radius: 30px;
+  color: white;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+.explore:hover {
+  background: white;
+  color: black;
+}
+.pro-max-banner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 65px auto 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 25px 90px rgba(0,0,0,.6);
+}
+.pro-max-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .8s ease;
+}
+.pro-max-banner:hover img {
+  transform: scale(1.025);
+}
+.banner-caption {
+  margin-top: 22px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+.collection-section {
+  padding: 130px 8%;
+  background: linear-gradient(180deg, #080808, #111, #050505);
+  scroll-margin-top: 75px;
+}
+.section-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+.section-heading h2 {
+  margin: 22px 0;
+  font-size: clamp(38px, 6vw, 75px);
+  letter-spacing: -3px;
+}
+.section-heading h2 span {
+  color: #888;
+}
+.section-heading > p:last-child {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1250px;
+  margin: auto;
+}
+.phone-card {
+  background: linear-gradient(145deg, #1c1c1c, #0b0b0b);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform .4s, border-color .4s, box-shadow .4s;
+}
+.phone-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(255,255,255,.4);
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+.phone-image {
+  height: 330px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: radial-gradient(ellipse at center, #303030, #111 65%, #090909);
+  overflow: hidden;
+}
+.phone-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .6s ease;
+}
+.phone-card:hover .phone-image img {
+  transform: scale(1.07);
+}
+.phone-number {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.phone-info {
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.phone-info h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.view-label {
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.content-section {
+  min-height: 65vh;
+  padding: 130px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(140deg, #171717, #050505);
+  scroll-margin-top: 75px;
+}
+.content-section p {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+.content-section h2 {
+  margin-top: 20px;
+  font-size: clamp(55px, 9vw, 110px);
+}
+.footer {
+  padding: 45px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #222;
+  color: #aaa;
+}
+.footer span {
+  color: white;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.footer p {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+@media(max-width: 900px) {
+  .phone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .phone-image {
+    height: 300px;
+  }
+}
+@media(max-width: 600px) {
+  .header {
+    padding: 0 6%;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .dropdown {
+    right: 6%;
+    width: 88%;
+  }
+  .hero {
+    padding: 130px 6% 60px;
+  }
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+  .pro-max-banner {
+    margin-top: 45px;
+    border-radius: 14px;
+  }
+  .collection-section {
+    padding: 95px 6%;
+  }
+  .phone-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .phone-image {
+    height: 350px;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+/* =====================================
+   DADZA MAFONI � WHITE LUXURY REDESIGN
+===================================== */
+body {
+  background: #ffffff;
+  color: #111111;
+}
+.header {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid #e8e8e8;
+}
+.brand {
+  color: #111111;
+}
+.brand span {
+  color: #999999;
+}
+.menu-button {
+  background: #ffffff;
+  color: #111111;
+  border-color: #cccccc;
+}
+.menu-button:hover,
+.menu-button.active {
+  background: #111111;
+  color: #ffffff;
+}
+.dropdown {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 18px 45px rgba(0,0,0,.10);
+}
+.dropdown a {
+  color: #111111;
+  border-bottom-color: #eeeeee;
+}
+.dropdown a:hover {
+  color: #777777;
+}
+.hero {
+  background: radial-gradient(ellipse at 50% 50%, #ffffff 0%, #f5f5f5 70%, #eeeeee 100%);
+}
+.eyebrow,
+.banner-caption {
+  color: #777777;
+}
+.hero h1 {
+  color: #111111;
+}
+.hero h1 span {
+  color: #999999;
+}
+.description {
+  color: #666666;
+}
+.explore {
+  color: #111111;
+  border-color: #999999;
+}
+.explore:hover {
+  background: #111111;
+  color: #ffffff;
+}
+.pro-max-banner {
+  border-color: #e5e5e5;
+  box-shadow: 0 25px 70px rgba(0,0,0,.12);
+}
+.collection-section {
+  background: linear-gradient(180deg, #ffffff, #f5f5f5, #ffffff);
+}
+.section-heading h2 {
+  color: #111111;
+}
+.section-heading h2 span {
+  color: #999999;
+}
+.section-heading > p:last-child {
+  color: #666666;
+}
+.phone-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 10px 35px rgba(0,0,0,.045);
+}
+.phone-card:hover {
+  border-color: #bbbbbb;
+  box-shadow: 0 20px 45px rgba(0,0,0,.10);
+}
+.phone-image {
+  background: radial-gradient(ellipse at center, #ffffff, #f0f0f0 75%);
+}
+.phone-number {
+  color: #999999;
+}
+.phone-info h3 {
+  color: #111111;
+}
+.view-label {
+  color: #777777;
+}
+.content-section {
+  background: linear-gradient(140deg, #ffffff, #f1f1f1);
+}
+.content-section p {
+  color: #777777;
+}
+.content-section h2 {
+  color: #111111;
+}
+.footer {
+  background: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  color: #777777;
+}
+.footer span {
+  color: #111111;
+}
+.footer p {
+  color: #777777;
+}
+/* RED IPHONE PRICE TAGS */
+.phone-price {
+  display: block;
+  color: #e00000 !important;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 9px;
+}
+/* ==========================================
+   DADZA MAFONI � CINEMATIC LUXURY EXPERIENCE
+========================================== */
+:root {
+  --luxury-red: #c90016;
+  --soft-black: #111111;
+  --silver: #a6a6a6;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #fff;
+  color: var(--soft-black);
+}
+/* PREMIUM NAVIGATION */
+.header {
+  height: 82px;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 8px 35px rgba(0,0,0,.035);
+  transition: .4s ease;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: 3px;
+  transition: .3s;
+}
+.brand:hover {
+  color: var(--luxury-red);
+}
+.brand span {
+  color: var(--luxury-red);
+}
+.menu-button {
+  border-radius: 40px;
+  padding: 14px 23px;
+  font-weight: 700;
+}
+.menu-button:hover,
+.menu-button.active {
+  background: var(--luxury-red);
+  color: white;
+  border-color: var(--luxury-red);
+}
+/* CINEMATIC HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding-top: 175px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 65%, #f0f0f0 0%, #fff 65%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,0,22,.055), transparent 70%);
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hero .eyebrow {
+  color: var(--luxury-red);
+  font-weight: 800;
+  letter-spacing: 7px;
+}
+.hero h1 {
+  position: relative;
+  font-size: clamp(55px, 10vw, 125px);
+  font-weight: 900;
+  letter-spacing: -7px;
+  animation: cinematicRise 1s ease both;
+}
+.hero h1 span {
+  color: var(--luxury-red);
+}
+.description {
+  max-width: 520px;
+  font-size: 16px;
+  letter-spacing: .4px;
+}
+.explore {
+  border: 1px solid var(--luxury-red);
+  color: var(--luxury-red);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.explore:hover {
+  background: var(--luxury-red);
+  border-color: var(--luxury-red);
+  color: white;
+  box-shadow: 0 12px 35px rgba(201,0,22,.2);
+}
+/* FEATURED PHONE BANNER */
+.pro-max-banner {
+  position: relative;
+  border-radius: 28px;
+  box-shadow: 0 35px 90px rgba(0,0,0,.14);
+  transition: .6s ease;
+}
+.pro-max-banner:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 45px 100px rgba(0,0,0,.18);
+}
+.pro-max-banner img {
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.banner-caption {
+  color: var(--luxury-red);
+  font-weight: 800;
+  letter-spacing: 7px;
+}
+/* COLLECTION SECTION */
+.collection-section {
+  position: relative;
+  padding-top: 145px;
+  padding-bottom: 150px;
+  background: linear-gradient(180deg, #fff 0%, #f7f7f7 50%, #fff 100%);
+}
+.section-heading {
+  margin-bottom: 85px;
+}
+.section-heading .eyebrow {
+  color: var(--luxury-red);
+  font-weight: 800;
+  letter-spacing: 6px;
+}
+.section-heading h2 {
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+.section-heading h2 span {
+  color: var(--luxury-red);
+}
+/* CINEMATIC PRODUCT CARDS */
+.phone-grid {
+  gap: 32px;
+}
+.phone-card {
+  position: relative;
+  border-radius: 26px;
+  border: 1px solid #e9e9e9;
+  background: linear-gradient(145deg, #fff, #f8f8f8);
+  box-shadow: 0 15px 45px rgba(0,0,0,.045);
+  overflow: hidden;
+  transition:
+    transform .55s cubic-bezier(.2,.7,.2,1),
+    box-shadow .55s,
+    border-color .55s;
+}
+.phone-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, rgba(201,0,22,.3), transparent 45%, rgba(0,0,0,.05));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s;
+}
+.phone-card:hover {
+  transform: translateY(-14px) scale(1.015);
+  box-shadow: 0 35px 75px rgba(0,0,0,.12);
+  border-color: #dedede;
+}
+.phone-card:hover::after {
+  opacity: 1;
+}
+.phone-image {
+  height: 365px;
+  padding: 32px;
+  background:
+    radial-gradient(ellipse at 50% 48%, #fff 0%, #f2f2f2 65%, #e9e9e9 100%);
+}
+.phone-image img {
+  filter: drop-shadow(0 20px 18px rgba(0,0,0,.13));
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.phone-card:hover .phone-image img {
+  transform: scale(1.1) translateY(-5px);
+}
+.phone-number {
+  color: var(--luxury-red);
+  font-weight: 800;
+}
+.phone-info {
+  min-height: 105px;
+  padding: 23px 25px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.phone-info h3 {
+  width: 100%;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+.phone-price {
+  color: var(--luxury-red) !important;
+  font-size: 21px;
+  font-weight: 900;
+}
+.view-label {
+  color: #777;
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+/* SUPPORT AND CONTACT */
+.content-section {
+  position: relative;
+  min-height: 55vh;
+  background: linear-gradient(135deg, #151515, #292929);
+  color: white;
+  padding-top: 145px;
+  padding-bottom: 145px;
+}
+.content-section p {
+  color: #ff5262;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+.content-section h2 {
+  font-weight: 900;
+  letter-spacing: -5px;
+  color: white;
+}
+/* FOOTER */
+.footer {
+  padding-top: 55px;
+  padding-bottom: 55px;
+  background: #111;
+  color: #aaa;
+  border-top: 3px solid var(--luxury-red);
+}
+.footer span {
+  color: white;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+.footer p {
+  letter-spacing: 3px;
+}
+/* CINEMATIC MOTION */
+@keyframes cinematicRise {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* MOBILE REFINEMENT */
+@media(max-width: 600px) {
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+  .hero .eyebrow,
+  .section-heading .eyebrow {
+    letter-spacing: 3px;
+  }
+  .phone-image {
+    height: 350px;
+  }
+  .phone-card:hover {
+    transform: translateY(-5px);
+  }
+  .content-section h2 {
+    letter-spacing: -2px;
+  }
+}
+/* CINEMATIC SCROLL REVEAL */
+.cinematic-reveal {
+  opacity: 0;
+  transform: translateY(55px) scale(.98);
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.cinematic-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.phone-card:nth-child(2) {
+  transition-delay: .12s;
+}
+.phone-card:nth-child(3) {
+  transition-delay: .24s;
+}
+.phone-card:nth-child(4) {
+  transition-delay: .08s;
+}
+.phone-card:nth-child(5) {
+  transition-delay: .18s;
+}
+.phone-card:nth-child(6) {
+  transition-delay: .28s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* DADZA MAFONI — PREMIUM PRODUCT CARD UPGRADE */
+.phone-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+}
+.phone-card {
+  border: 1px solid #e7e7e7;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(0,0,0,.055);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+.phone-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 55px rgba(0,0,0,.12);
+}
+.phone-image {
+  height: 370px;
+  background: linear-gradient(145deg, #fafafa, #eeeeee);
+}
+.phone-image img {
+  object-fit: contain;
+  filter: drop-shadow(0 18px 16px rgba(0,0,0,.14));
+  transition: transform .65s ease;
+}
+.phone-card:hover .phone-image img {
+  transform: scale(1.08);
+}
+.phone-number {
+  top: 20px;
+  left: 20px;
+  padding: 8px 11px;
+  background: #fff;
+  color: #c90016;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  font-weight: 800;
+}
+.phone-info {
+  min-height: 145px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 13px;
+}
+.phone-info h3 {
+  grid-column: 1 / -1;
+  color: #111;
+  font-size: 20px;
+  font-weight: 800;
+}
+.phone-price {
+  color: #c90016 !important;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+.view-label {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  border-radius: 30px;
+  background: #c90016;
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  transition: background .3s ease, transform .3s ease;
+}
+.view-label:hover {
+  background: #111;
+  transform: translateY(-3px);
+}
+@media(max-width: 900px) {
+  .phone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media(max-width: 600px) {
+  .phone-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .phone-image {
+    height: 360px;
+  }
+  .phone-info {
+    padding: 22px;
+  }
+}/* =========================================
+   DADZA MAFONI — FINAL PREMIUM HEADER
+========================================= */
+.header {
+  height: 86px;
+  padding: 0 8%;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(0,0,0,.07);
+  box-shadow: 0 8px 35px rgba(0,0,0,.045);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  color: #111 !important;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3.5px;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+.brand span {
+  color: #c90016 !important;
+}
+.brand:hover {
+  color: #c90016 !important;
+}
+.menu-button {
+  min-width: 120px;
+  min-height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 20px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #dedede;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease,
+              border-color .3s ease;
+}
+.menu-button:hover,
+.menu-button.active {
+  background: #c90016;
+  color: #fff;
+  border-color: #c90016;
+}
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 19px;
+}
+.menu-icon i {
+  width: 19px;
+  height: 2px;
+  background: currentColor;
+  transition: transform .3s ease, width .3s ease;
+}
+.menu-button.active .menu-icon i:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.menu-button.active .menu-icon i:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+.dropdown {
+  top: 96px;
+  right: 8%;
+  width: min(360px, 84vw);
+  padding: 12px 25px;
+  background: rgba(255,255,255,.98);
+  border: 1px solid #ededed;
+  border-top: 3px solid #c90016;
+  box-shadow: 0 22px 60px rgba(0,0,0,.13);
+  border-radius: 4px;
+}
+.dropdown a {
+  min-height: 58px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #171717;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+  transition: color .25s ease, padding .25s ease;
+}
+.dropdown a:last-child {
+  border-bottom: 0;
+}
+.dropdown a span {
+  color: #c90016;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.dropdown a:hover {
+  color: #c90016;
+  padding-left: 8px;
+}
+@media(max-width: 600px) {
+  .header {
+    height: 72px;
+    padding: 0 6%;
+  }
+  .brand {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .menu-button {
+    min-width: 104px;
+    min-height: 42px;
+    padding: 10px 14px;
+  }
+  .dropdown {
+    top: 82px;
+    right: 6%;
+    width: 88%;
+  }
+}/* =========================================
+   DADZA MAFONI — CINEMATIC HERO REFINEMENT
+========================================= */
+.hero {
+  min-height: 100vh;
+  padding: 165px 8% 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, #f4f4f4 0%, #fff 58%, #f8f8f8 100%);
+}
+.hero::before {
+  width: 650px;
+  height: 650px;
+  top: 12%;
+  background: radial-gradient(
+    circle,
+    rgba(201,0,22,.075) 0%,
+    rgba(201,0,22,.018) 42%,
+    transparent 72%
+  );
+}
+.hero .eyebrow {
+  margin-bottom: 28px;
+  color: #c90016;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 7px;
+  animation: cinematicRise .8s ease both;
+}
+.hero h1 {
+  margin: 0 0 25px;
+  color: #111;
+  font-size: clamp(58px, 10vw, 132px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.075em;
+  animation: cinematicRise 1s ease both;
+}
+.hero h1 span {
+  color: #c90016;
+}
+.hero .description {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: .2px;
+  animation: cinematicRise 1.2s ease both;
+}
+.hero .explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 0 28px;
+  margin-bottom: 65px;
+  border: 1px solid #c90016;
+  border-radius: 2px;
+  color: #c90016;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: all .35s ease;
+  animation: cinematicRise 1.4s ease both;
+}
+.hero .explore:hover {
+  background: #c90016;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(201,0,22,.18);
+}
+.hero .explore span {
+  font-size: 17px;
+}
+.pro-max-banner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 5px;
+  background: #f4f4f4;
+  box-shadow: 0 30px 85px rgba(0,0,0,.12);
+}
+.pro-max-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.banner-caption {
+  margin-top: 24px;
+  color: #c90016;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 6px;
+}
+@media(max-width: 700px) {
+  .hero {
+    min-height: auto;
+    padding: 130px 6% 75px;
+  }
+  .hero .eyebrow {
+    font-size: 8px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 12vw, 76px);
+    letter-spacing: -.065em;
+  }
+  .hero .description {
+    max-width: 430px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .hero .explore {
+    margin-bottom: 42px;
+    padding: 0 19px;
+    font-size: 9px;
+  }
+  .pro-max-banner {
+    border-radius: 3px;
+  }
+  .banner-caption {
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+}
+@media(prefers-reduced-motion: reduce) {
+  .hero .eyebrow,
+  .hero h1,
+  .hero .description,
+  .hero .explore {
+    animation: none;
+  }
+}/* =========================================
+   DADZA MAFONI — LUXURY COLLECTION V2
+========================================= */
+.collection-section {
+  padding: 150px 8% 160px;
+  background: linear-gradient(180deg, #fff 0%, #f7f7f7 55%, #fff 100%);
+}
+.section-heading {
+  max-width: 780px;
+  margin: 0 auto 85px;
+  text-align: center;
+}
+.section-heading .eyebrow {
+  color: #c90016;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  margin-bottom: 22px;
+}
+.section-heading h2 {
+  color: #111;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+}
+.section-heading h2 span {
+  color: #c90016;
+}
+.section-heading > p:last-child {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+.phone-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0,0,0,.045);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.phone-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 28px 65px rgba(0,0,0,.11);
+}
+.phone-image {
+  position: relative;
+  height: 390px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #fff 0%, #f4f4f4 65%, #ededed 100%);
+}
+.phone-image::after {
+  content: "DADZA MAFONI";
+  position: absolute;
+  bottom: 17px;
+  right: 18px;
+  color: rgba(0,0,0,.16);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.phone-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 17px rgba(0,0,0,.16));
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.phone-card:hover .phone-image img {
+  transform: scale(1.075) translateY(-5px);
+}
+.phone-number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  min-width: 38px;
+  padding: 8px 10px;
+  text-align: center;
+  color: #c90016;
+  background: rgba(255,255,255,.95);
+  border: 1px solid #e8e8e8;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.phone-info {
+  min-height: 155px;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 13px;
+  border-top: 1px solid #f0f0f0;
+}
+.phone-info h3 {
+  grid-column: 1 / -1;
+  color: #111;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+.phone-price {
+  color: #c90016 !important;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 0;
+}
+.view-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 15px;
+  color: #fff !important;
+  background: #c90016;
+  border: 1px solid #c90016;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+  transition: all .3s ease;
+}
+.view-label:hover {
+  color: #fff !important;
+  background: #111;
+  border-color: #111;
+}
+.view-label span {
+  font-size: 14px;
+}
+@media(max-width: 1050px) {
+  .collection-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .phone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+}
+@media(max-width: 620px) {
+  .collection-section {
+    padding: 95px 6%;
+  }
+  .section-heading {
+    margin-bottom: 50px;
+  }
+  .section-heading h2 {
+    font-size: 39px;
+    letter-spacing: -2px;
+  }
+  .phone-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .phone-image {
+    height: 380px;
+  }
+  .phone-info {
+    padding: 22px;
+  }
+}/* =========================================
+   DADZA MAFONI — BRAND EXPERIENCE V2
+========================================= */
+/* ABOUT SECTION */
+.about-section {
+  min-height: 620px;
+  padding: 145px 12%;
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(201,0,22,.07), transparent 40%),
+    linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+.about-section .eyebrow,
+.support-section > .eyebrow,
+.contact-section > .eyebrow {
+  color: #c90016;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  line-height: 1.6;
+}
+.about-section h2,
+.support-section h2,
+.contact-section h2 {
+  max-width: 950px;
+  margin: 24px 0;
+  font-size: clamp(43px, 7vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -4px;
+  font-weight: 900;
+}
+.about-section h2 span,
+.support-section h2 span,
+.contact-section h2 span {
+  color: #c90016;
+}
+.about-section .section-copy,
+.support-section .section-copy,
+.contact-section .section-copy {
+  max-width: 650px;
+  margin-top: 15px;
+  color: #707070;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.9;
+}
+/* CUSTOMER SUPPORT */
+.support-section {
+  min-height: auto;
+  padding: 140px 8%;
+  align-items: center;
+  background: #111;
+  color: #fff;
+  text-align: center;
+}
+.support-section h2 {
+  color: #fff;
+}
+.support-section .section-copy {
+  color: #aaa;
+}
+.support-grid {
+  width: 100%;
+  max-width: 1250px;
+  margin: 65px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  text-align: left;
+}
+.support-card {
+  min-height: 245px;
+  padding: 35px 30px;
+  background: #191919;
+  border: 1px solid #333;
+  border-top: 3px solid #c90016;
+  transition: transform .35s ease, background .35s ease,
+    border-color .35s ease;
+}
+.support-card:hover {
+  transform: translateY(-8px);
+  background: #222;
+  border-color: #c90016;
+}
+.support-card > span {
+  color: #e13a4b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.support-card h3 {
+  margin: 28px 0 13px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+.support-card p {
+  color: #aaa !important;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.8;
+}
+/* CONTACT SECTION */
+.contact-section {
+  min-height: 560px;
+  padding: 130px 10%;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(201,0,22,.07), transparent 55%),
+    #f7f7f7;
+}
+.contact-section h2 {
+  color: #111;
+}
+.contact-section .section-copy {
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-section .explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 18px 27px;
+  color: #fff;
+  background: #c90016;
+  border: 1px solid #c90016;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: .3s ease;
+}
+.contact-section .explore:hover {
+  background: #111;
+  border-color: #111;
+  transform: translateY(-4px);
+}
+.contact-section .contact-note {
+  margin-top: 28px;
+  color: #888;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .5px;
+}
+/* PREMIUM FOOTER */
+.footer {
+  padding: 65px 8%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 30px;
+  background: #101010;
+  color: #aaa;
+  border-top: 3px solid #c90016;
+}
+.footer-brand {
+  color: #fff !important;
+  font-size: 23px !important;
+  font-weight: 900;
+  letter-spacing: 3px !important;
+}
+.footer > div:first-child p {
+  margin-top: 12px;
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 28px;
+}
+.footer-links a {
+  color: #ccc;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+.footer-links a:hover {
+  color: #ff3349;
+}
+.footer .copyright {
+  grid-column: 1 / -1;
+  padding-top: 25px;
+  border-top: 1px solid #303030;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+/* RESPONSIVE BRAND SECTIONS */
+@media(max-width: 850px) {
+  .support-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+  .support-card {
+    min-height: 190px;
+  }
+  .footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-links {
+    justify-content: center;
+  }
+  .footer .copyright {
+    grid-column: 1;
+  }
+}
+@media(max-width: 600px) {
+  .about-section,
+  .support-section,
+  .contact-section {
+    padding: 95px 7%;
+  }
+  .about-section h2,
+  .support-section h2,
+  .contact-section h2 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+  .support-grid {
+    margin-top: 40px;
+  }
+  .support-card {
+    padding: 28px 24px;
+  }
+  .footer {
+    padding: 48px 7%;
+  }
+  .footer-links {
+    gap: 18px;
+  }
+}/* ==========================================
+   DADZA MAFONI — HERO & COLLECTION POLISH
+   Refinement layer — existing design retained
+========================================== */
+/* HERO REFINEMENTS */
+.hero {
+  position: relative;
+  min-height: auto;
+  padding: 155px 7% 105px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(201,0,22,.055), transparent 48%),
+    linear-gradient(180deg, #fff 0%, #fafafa 65%, #f4f4f4 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,0,22,.055), transparent 70%);
+  pointer-events: none;
+}
+.hero > .eyebrow {
+  margin-bottom: 25px;
+  color: #c90016;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-align: center;
+}
+.hero h1 {
+  margin: 0;
+  color: #111;
+  font-size: clamp(64px, 10.5vw, 142px);
+  font-weight: 950;
+  line-height: .94;
+  letter-spacing: -.085em;
+  text-align: center;
+}
+.hero h1 span {
+  color: #c90016;
+}
+.hero .description {
+  max-width: 590px;
+  margin: 27px auto 0;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.9;
+  text-align: center;
+}
+.hero .explore {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 32px auto 55px;
+  padding: 17px 25px;
+  color: #fff;
+  background: #c90016;
+  border: 1px solid #c90016;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  transition: background .3s ease, transform .3s ease;
+}
+.hero .explore:hover {
+  background: #111;
+  border-color: #111;
+  transform: translateY(-3px);
+}
+.hero .explore span {
+  font-size: 16px;
+  transition: transform .3s ease;
+}
+.hero .explore:hover span {
+  transform: translate(3px, -3px);
+}
+/* PRO MAX FEATURE IMAGE */
+.pro-max-banner {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 5px;
+  background: #f3f3f3;
+  box-shadow: 0 30px 75px rgba(0,0,0,.12);
+}
+.pro-max-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.pro-max-banner:hover img {
+  transform: scale(1.025);
+}
+.banner-caption {
+  margin-top: 20px;
+  color: #555;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-align: center;
+}
+/* COLLECTION HEADING */
+.collection-section {
+  padding: 135px 7% 150px;
+  background: #fff;
+}
+.section-heading {
+  max-width: 780px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+.section-heading .eyebrow {
+  margin-bottom: 20px;
+  color: #c90016;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+.section-heading h2 {
+  margin-bottom: 20px;
+  color: #111;
+  font-size: clamp(39px, 5.5vw, 70px);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+}
+.section-heading h2 span {
+  color: #c90016;
+}
+.section-heading > p:last-child {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+}
+/* PRODUCT GRID */
+.phone-grid {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.phone-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 5px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.035);
+  transition: transform .4s ease, box-shadow .4s ease,
+    border-color .4s ease;
+}
+.phone-card:hover {
+  transform: translateY(-7px);
+  border-color: #d7d7d7;
+  box-shadow: 0 24px 55px rgba(0,0,0,.10);
+}
+.phone-image {
+  position: relative;
+  height: 385px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #fff 0%, #f8f8f8 52%, #efefef 100%);
+}
+.phone-image img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 16px rgba(0,0,0,.14));
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.phone-card:hover .phone-image img {
+  transform: scale(1.065) translateY(-5px);
+}
+.phone-number {
+  top: 17px;
+  left: 17px;
+  padding: 8px 11px;
+  color: #c90016;
+  background: rgba(255,255,255,.94);
+  border: 1px solid #e5e5e5;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+.phone-info {
+  min-height: 150px;
+  padding: 24px;
+  background: #fff;
+  border-top: 1px solid #ededed;
+}
+.phone-info h3 {
+  color: #111;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+.phone-price {
+  color: #c90016 !important;
+  font-size: 12px;
+  font-weight: 800;
+}
+.view-label {
+  padding: 12px 15px;
+  border-radius: 2px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+/* TABLET */
+@media(max-width: 1000px) {
+  .phone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .phone-image {
+    height: 360px;
+  }
+  .hero {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+/* MOBILE */
+@media(max-width: 620px) {
+  .hero {
+    padding: 125px 6% 75px;
+  }
+  .hero h1 {
+    font-size: clamp(51px, 12vw, 76px);
+    letter-spacing: -.07em;
+  }
+  .hero > .eyebrow {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+  .hero .description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .hero .explore {
+    margin-bottom: 38px;
+    padding: 15px 17px;
+    font-size: 9px;
+  }
+  .pro-max-banner {
+    border-radius: 3px;
+  }
+  .banner-caption {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+  .collection-section {
+    padding: 90px 6% 100px;
+  }
+  .section-heading {
+    margin-bottom: 45px;
+  }
+  .section-heading h2 {
+    font-size: 39px;
+    letter-spacing: -2px;
+  }
+  .phone-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .phone-image {
+    height: 370px;
+    padding: 32px;
+  }
+  .phone-info {
+    min-height: 140px;
+    padding: 21px;
+  }
+}
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+  .hero *,
+  .phone-card,
+  .phone-image img,
+  .pro-max-banner img {
+    animation: none !important;
+    transition: none !important;
+  }
+}/* iPhone page header: title far left, Go back far right */
+.header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between !important;
+  width: 100%;
+}
+.header-title,
+.header-back {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+.header-back {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.header-back span { font-size: 1.2rem; transition: transform 0.2s ease; }
+.header-back:hover { opacity: 0.75; }
+.header-back:hover span { transform: translateX(-4px); }/* ============================================================
+   MATCH THE 3D SITE (DADZA MAFONI)
+   ============================================================ */
+html, body {
+  margin: 0 !important;
+  background: #08090b !important;
+  color: #fff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+/* ---- Header: same as the 3D site ---- */
+.header {
+  position: fixed !important;
+  z-index: 10 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 86px !important;
+  padding: 0 6% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  color: #fff !important;
+  background: linear-gradient(to bottom, rgba(0,0,0,.65), transparent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.header-title,
+.header-back {
+  color: #fff !important;
+  text-decoration: none !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  transition: opacity .25s ease;
+}
+.header-title { font-size: 13px !important; letter-spacing: 3px !important; }
+.header-back {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  color: #ff7900 !important;
+}
+.header-back span { font-size: 16px; }
+.header-title:hover, .header-back:hover { opacity: .6; }
+/* ---- Hero ---- */
+.hero {
+  position: relative;
+  padding: 150px 6% 70px !important;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(35,105,220,.20) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 35%, rgba(210,218,230,.16) 0%, transparent 55%),
+    linear-gradient(180deg, #15171b 0%, #08090b 70%) !important;
+}
+.eyebrow {
+  color: #999 !important;
+  font-size: 10px !important;
+  letter-spacing: 3px !important;
+  font-weight: 600 !important;
+  margin: 0 0 12px !important;
+}
+.hero h1,
+.section-heading h2,
+.content-section h2 {
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: -2px !important;
+  line-height: 1.05 !important;
+  margin: 12px 0 !important;
+}
+.hero h1 { font-size: clamp(38px, 7vw, 86px) !important; letter-spacing: -3px !important; }
+.section-heading h2,
+.content-section h2 { font-size: clamp(30px, 4.5vw, 58px) !important; }
+.hero h1 span,
+.section-heading h2 span,
+.content-section h2 span { color: #c9cdd2 !important; }
+.description,
+.section-heading p:not(.eyebrow),
+.section-copy {
+  color: #aaa !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  max-width: 640px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* ---- White pill buttons (same as PRE-ORDER NOW) ---- */
+.explore {
+  display: inline-block !important;
+  margin: 28px auto 0 !important;
+  padding: 16px 38px !important;
+  border-radius: 50px !important;
+  background: #fff !important;
+  color: #080808 !important;
+  text-decoration: none !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.explore:hover {
+  transform: translateY(-4px);
+  background: #e8edf5 !important;
+  box-shadow: 0 12px 35px rgba(220,230,255,.2);
+}
+.explore span { color: #ff7900; }
+/* ---- Banner ---- */
+.pro-max-banner {
+  margin: 50px auto 0 !important;
+  max-width: 1100px;
+  border-radius: 28px !important;
+  overflow: hidden !important;
+}
+.pro-max-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px !important;
+}
+.banner-caption {
+  color: #999 !important;
+  font-size: 10px !important;
+  letter-spacing: 3px !important;
+  font-weight: 600 !important;
+  margin-top: 18px !important;
+}
+/* ---- Collection ---- */
+.collection-section {
+  padding: 90px 6% !important;
+  background: #0d0f12 !important;
+}
+.section-heading { text-align: center; margin-bottom: 50px !important; }
+.phone-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  gap: 24px !important;
+  max-width: 1200px;
+  margin: 0 auto !important;
+}
+.phone-card {
+  background: #111317 !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  transition: transform .35s ease, border-color .35s ease;
+}
+.phone-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.22) !important; }
+.phone-image {
+  position: relative;
+  background: radial-gradient(ellipse at 55% 55%, #292c32 0%, #111317 55%, #08090b 90%) !important;
+}
+.phone-image img { display: block; width: 100%; height: auto; }
+.phone-number {
+  position: absolute;
+  top: 16px; left: 18px;
+  color: #999 !important;
+  font-size: 10px !important;
+  letter-spacing: 3px !important;
+  font-weight: 600 !important;
+}
+.phone-info { padding: 20px 22px 24px !important; }
+.phone-info h3 {
+  margin: 0 0 6px !important;
+  color: #fff !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.5px !important;
+}
+.phone-price { color: #aaa !important; font-size: 13px !important; margin: 0 0 16px !important; }
+.view-label {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2px !important;
+  transition: opacity .25s ease;
+}
+.view-label span { color: #ff7900; }
+.view-label:hover { opacity: .6; }
+/* ---- About / Support / Contact ---- */
+.content-section {
+  padding: 90px 6% !important;
+  text-align: center;
+  background: #08090b !important;
+}
+.support-section { background: #0d0f12 !important; }
+.support-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 20px !important;
+  max-width: 1100px;
+  margin: 40px auto 0 !important;
+  text-align: left;
+}
+.support-card {
+  background: #111317 !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 24px !important;
+  padding: 28px !important;
+}
+.support-card > span {
+  color: #999 !important;
+  font-size: 10px !important;
+  letter-spacing: 3px !important;
+  font-weight: 600 !important;
+}
+.support-card h3 { color: #fff !important; font-size: 20px !important; font-weight: 600 !important; margin: 14px 0 8px !important; }
+.support-card p { color: #aaa !important; font-size: 13px !important; line-height: 1.6 !important; margin: 0 !important; }
+.contact-section {
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(35,105,220,.20) 0%, transparent 45%),
+    linear-gradient(180deg, #15171b 0%, #000 100%) !important;
+}
+.contact-note { color: rgba(255,255,255,.6) !important; font-size: 13px !important; letter-spacing: 1.5px; margin-top: 22px !important; }
+/* ---- Footer ---- */
+.footer {
+  padding: 40px 6% !important;
+  background: #000 !important;
+  color: #999 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.footer p { margin: 4px 0 0; font-size: 10px; letter-spacing: 3px; font-weight: 600; }
+.footer-brand { color: #fff !important; font-size: 13px; letter-spacing: 3px; font-weight: 600; }
+.footer-links { display: flex; gap: 30px; }
+.footer-links a { color: #fff !important; text-decoration: none; font-size: 11px; letter-spacing: 2px; font-weight: 600; transition: opacity .25s ease; }
+.footer-links a:hover { opacity: .6; }
+.copyright { width: 100%; text-align: center; color: #666 !important; letter-spacing: 1px !important; }
+/* ---- Phones ---- */
+@media (max-width: 700px) {
+  .header { height: 72px !important; padding: 0 5% !important; }
+  .header-title { font-size: 10px !important; letter-spacing: 1px !important; }
+  .header-back { font-size: 9px !important; letter-spacing: 1px !important; }
+  .hero { padding-top: 120px !important; }
+  .collection-section, .content-section { padding: 60px 5% !important; }
+}/* ============================================================
+   APPLE-STYLE iPHONE PAGE LAYOUT
+   ============================================================ */
+.header-right { display: flex !important; align-items: center; gap: 34px; }
+/* ---- Hero ---- */
+.hero h1 { font-size: clamp(64px, 14vw, 180px) !important; letter-spacing: -6px !important; margin: 6px 0 0 !important; }
+.hero h1 span { color: #ff7900 !important; }
+.hero-sub { color: #c9cdd2; font-size: clamp(18px, 2.4vw, 28px); letter-spacing: -.5px; margin: 6px 0 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: center; margin-top: 34px; }
+.hero-actions .explore { margin: 0 !important; }
+.watch-film { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; color: #fff; cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; transition: opacity .25s; }
+.watch-film:hover { opacity: .75; }
+.play-circle { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .3s, transform .3s; }
+.play-circle svg { width: 16px; height: 16px; fill: #fff; margin-left: 2px; }
+.watch-film:hover .play-circle { background: #ff7900; border-color: #ff7900; transform: scale(1.08); }
+/* ---- Lineup carousel ---- */
+.lineup { position: relative; max-width: 1300px; margin: 0 auto; }
+.lineup-track { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 4px 14px; -webkit-overflow-scrolling: touch; }
+.lineup-track::-webkit-scrollbar { display: none; }
+.lineup-card { flex: 0 0 min(340px, 78vw); scroll-snap-align: start; }
+.phone-tag { color: #c9cdd2; font-size: 13px; margin: 0 0 6px; line-height: 1.5; width: 100%; }
+.lineup-arrow { position: absolute; top: 40%; z-index: 3; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  background: rgba(13,15,18,.8); color: #fff; border: 1px solid rgba(255,255,255,.25); font-size: 26px; line-height: 1;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .3s, color .3s; }
+.lineup-arrow:hover { background: #fff; color: #080808; }
+.lineup-arrow.prev { left: -14px; }
+.lineup-arrow.next { right: -14px; }
+.lineup-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 26px; }
+.lineup-dots { display: flex; gap: 9px; padding: 14px 18px; border-radius: 50px; background: rgba(255,255,255,.1); }
+.dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.4); cursor: pointer; transition: width .35s, background .35s; }
+.dot.active { width: 26px; border-radius: 50px; background: #fff; }
+.lineup-toggle { width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.1); display: grid; place-items: center; transition: background .3s; }
+.lineup-toggle:hover { background: rgba(255,255,255,.22); }
+.lineup-toggle svg { width: 16px; height: 16px; fill: #fff; }
+.lineup-toggle .icon-play { display: block; }
+.lineup-toggle .icon-pause { display: none; }
+.lineup-toggle.is-playing .icon-play { display: none; }
+.lineup-toggle.is-playing .icon-pause { display: block; }
+/* ---- Which iPhone is right for you ---- */
+.choose-section { padding: 90px 6%; background: #08090b; }
+.choose-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; max-width: 1200px; margin: 0 auto; }
+.choose-card { background: #111317; border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 32px 28px 30px; text-align: center; transition: transform .35s, border-color .35s; }
+.choose-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.22); }
+.choose-card h3 { color: #fff; font-size: 26px; font-weight: 600; letter-spacing: -1px; margin: 8px 0 20px; }
+.choose-image { height: 230px; display: grid; place-items: center; border-radius: 20px; background: radial-gradient(ellipse at 55% 55%, #292c32 0%, #111317 60%, #08090b 95%); margin-bottom: 20px; }
+.choose-image img { max-height: 200px; max-width: 80%; object-fit: contain; }
+.choose-card h4 { color: #fff; font-size: 16px; margin: 0 0 8px; }
+.choose-card p:not(.eyebrow) { color: #aaa; font-size: 13px; line-height: 1.6; margin: 0 0 22px; }
+/* ---- Film block ---- */
+.film-section { padding: 30px 4% 90px; background: #08090b; }
+.film-frame { position: relative; max-width: 1200px; height: min(66vh, 560px); margin: 0 auto; border-radius: 32px; overflow: hidden; cursor: pointer; background: #111317; }
+.film-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+.film-frame:hover img { transform: scale(1.04); }
+.film-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1) 60%); }
+.film-caption { position: absolute; left: 6%; bottom: 8%; display: flex; flex-direction: column; gap: 10px; color: #fff; }
+.film-caption strong { font-size: clamp(28px, 5vw, 60px); font-weight: 600; letter-spacing: -2px; }
+.play-circle.big { position: absolute; right: 6%; bottom: 8%; width: 76px; height: 76px; }
+.play-circle.big svg { width: 28px; height: 28px; }
+.film-frame:hover .play-circle { background: #ff7900; border-color: #ff7900; transform: scale(1.1); }
+/* ---- Film modal ---- */
+.film-modal { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 4vw; background: rgba(0,0,0,.92);
+  opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.film-modal.open { opacity: 1; pointer-events: auto; }
+.film-modal video { width: min(1100px, 100%); max-height: 82vh; border-radius: 20px; background: #000; }
+.film-close { position: absolute; top: 22px; right: 26px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
+  background: none; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; transition: background .25s, color .25s; }
+.film-close:hover { background: #fff; color: #080808; }
+@media (max-width: 700px) {
+  .header-right { gap: 14px !important; }
+  .lineup-arrow { display: none; }
+  .film-frame { height: 52vh; border-radius: 22px; }
+  .play-circle.big { width: 58px; height: 58px; }
+  .choose-section { padding: 60px 5%; }
+}/* ============================================================
+   LINEUP: TALL RECTANGLE CARDS (height longer than width)
+   ============================================================ */
+.lineup-card {
+  flex: 0 0 min(300px, 76vw) !important;
+  height: 580px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.lineup-card .phone-image {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 44px 22px 8px !important;
+}
+.lineup-card .phone-image img {
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+.lineup-card .phone-info {
+  flex: 0 0 auto !important;
+  padding: 16px 22px 22px !important;
+  gap: 10px 14px !important;
+}
+.lineup-card .phone-info h3 { font-size: 19px !important; }
+.lineup-card .phone-tag { font-size: 12px !important; }
+.lineup-arrow { top: 44% !important; }
+@media (max-width: 700px) {
+  .lineup-card {
+    flex: 0 0 min(270px, 74vw) !important;
+    height: 540px !important;
+  }
+}/* ============================================================
+   LINEUP: CARDS SHAPED LIKE AN iPHONE (tall, not wide)
+   ============================================================ */
+.lineup .lineup-track { padding: 18px 14px 22px !important; gap: 28px !important; }
+.lineup .lineup-track .lineup-card {
+  position: relative !important;
+  flex: 0 0 min(290px, 74vw) !important;
+  width: min(290px, 74vw) !important;
+  height: auto !important;
+  aspect-ratio: 9 / 19 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: visible !important;
+  border: 7px solid #3a3d44 !important;
+  border-radius: 48px !important;
+  background: #050506 !important;
+  box-shadow:
+    0 0 0 1.5px #8a8f98,
+    inset 0 0 0 2px #000,
+    0 30px 60px rgba(0,0,0,.65) !important;
+}
+/* side buttons */
+.lineup .lineup-track .lineup-card::before {
+  content: ""; position: absolute; right: -10px; top: 24%;
+  width: 4px; height: 70px; border-radius: 0 3px 3px 0; background: #8a8f98;
+}
+.lineup .lineup-track .lineup-card::after {
+  content: ""; position: absolute; left: -10px; top: 18%;
+  width: 4px; height: 44px; border-radius: 3px 0 0 3px; background: #8a8f98;
+  box-shadow: 0 64px 0 #8a8f98;
+}
+/* screen */
+.lineup .lineup-card .phone-image {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 64px 18px 6px !important;
+  border-radius: 40px 40px 0 0 !important;
+  background: radial-gradient(ellipse at 50% 55%, #2b2e35 0%, #111317 62%, #050506 100%) !important;
+}
+.lineup .lineup-card .phone-image img {
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+/* dynamic island */
+.lineup .lineup-card .phone-image::before {
+  content: ""; position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  width: 92px; height: 26px; border-radius: 20px; background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.lineup .lineup-card .phone-number { top: 22px !important; left: 22px !important; }
+/* info area (bottom of the screen) */
+.lineup .lineup-card .phone-info {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  padding: 14px 20px 34px !important;
+  gap: 10px 12px !important;
+  border-radius: 0 0 40px 40px !important;
+  background: #0b0c0f !important;
+}
+.lineup .lineup-card .phone-info h3 { font-size: 18px !important; }
+.lineup .lineup-card .phone-tag { font-size: 11.5px !important; margin: 0 !important; }
+.lineup .lineup-card .phone-price { margin: 0 !important; font-size: 12px !important; }
+.lineup .lineup-card .add-basket { padding: 10px 16px !important; font-size: 10px !important; }
+.lineup .lineup-card .view-label { font-size: 10px !important; }
+/* home bar */
+.lineup .lineup-card .phone-info::after {
+  content: ""; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  width: 96px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55);
+}
+.lineup-arrow { top: 46% !important; }
+@media (max-width: 700px) {
+  .lineup .lineup-track .lineup-card {
+    flex: 0 0 min(260px, 72vw) !important;
+    width: min(260px, 72vw) !important;
+  }
+}/* ============================================================
+   LINEUP: APPLE-STYLE TALL CARDS
+   ============================================================ */
+:root { --card-bg: linear-gradient(180deg, #f5f5f7 0%, #e8e8ed 100%); }
+.lineup .lineup-track { gap: 20px !important; padding: 6px 4px 18px !important; }
+.lc {
+  position: relative;
+  flex: 0 0 min(340px, 80vw);
+  width: min(340px, 80vw);
+  height: 560px;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--card-bg);
+  color: #1d1d1f;
+  box-shadow: 0 18px 45px rgba(0,0,0,.35);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.lc:hover { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
+.lc-text { padding: 30px 28px 0; text-align: left; }
+.lc-new { margin: 0 0 8px; color: #ff7900; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.lc-text h3 { margin: 0; color: #1d1d1f !important; font-size: 28px; font-weight: 700; letter-spacing: -1px; line-height: 1.1; }
+.lc-tag { margin: 8px 0 0; color: #424245; font-size: 14px; line-height: 1.4; }
+.lc-price { margin: 10px 0 0; color: #6e6e73; font-size: 13px; }
+.lc-image { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; padding: 14px 20px 6px; }
+.lc-image img {
+  display: block;
+  width: auto; height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgba(0,0,0,.28));
+  transition: transform .5s ease;
+}
+.lc:hover .lc-image img { transform: scale(1.05); }
+.lc-actions { display: flex; align-items: center; gap: 18px; padding: 8px 28px 28px; }
+.lc .add-basket { background: #1d1d1f; color: #fff; border: 1px solid #1d1d1f; padding: 11px 18px; font-size: 10px; }
+.lc .add-basket span { color: #ff7900; }
+.lc .add-basket:hover { background: #ff7900; border-color: #ff7900; color: #fff; }
+.lc .add-basket:hover span { color: #fff; }
+.lc .view-label { color: #1d1d1f !important; font-size: 10px !important; }
+@media (max-width: 700px) {
+  .lc { flex: 0 0 min(290px, 78vw); width: min(290px, 78vw); height: 520px; }
+  .lc-text h3 { font-size: 24px; }
+}/* ============================================================
+   iPHONE HEADER: title | page links | 3D STUDIO + basket
+   ============================================================ */
+.header-title { flex: 1 1 0; }
+.header-right { flex: 1 1 0; justify-content: flex-end !important; gap: 18px !important; }
+.header-nav { display: flex; gap: 28px; }
+.header-nav a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .78;
+  transition: opacity .25s ease;
+}
+.header-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 100%; height: 2px;
+  background: #ff7900;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.header-nav a:hover { opacity: 1; }
+.header-nav a:hover::after { transform: scaleX(1); }
+.studio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.studio-link:hover { background: #fff; color: #080808; border-color: #fff; }
+.studio-cube {
+  width: 16px; height: 16px;
+  fill: none; stroke: #ff7900; stroke-width: 1.6;
+  stroke-linejoin: round; stroke-linecap: round;
+  animation: studio-spin 4s linear infinite;
+}
+@keyframes studio-spin {
+  from { transform: perspective(80px) rotateY(0); }
+  to   { transform: perspective(80px) rotateY(360deg); }
+}
+@media (max-width: 900px) { .header-nav { display: none; } }
+@media (max-width: 480px) { .studio-text { display: none; } .studio-link { padding: 9px 11px; } }/* HOME pill */
+.home-link .home-icon {
+  width: 16px; height: 16px;
+  fill: none; stroke: #ff7900; stroke-width: 1.7;
+  stroke-linejoin: round; stroke-linecap: round;
+  animation: none;
+  transition: transform .3s ease;
+}
+.home-link:hover .home-icon { stroke: #ff7900; transform: translateY(-2px); }/* ORANGE BASKET (bundled, always applies) */
+html body .header .basket-link,
+html body .header .basket-link:link,
+html body .header .basket-link:visited,
+html body .header .basket-link:hover,
+html body .header .basket-link:focus {
+  background: linear-gradient(145deg, #ffa13a 0%, #ff7900 55%, #e56600 100%) !important;
+  color: #fff !important;
+  border: 0 !important;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+html body .header .basket-link svg,
+html body .header .basket-link svg path { stroke: #fff !important; fill: none !important; }
+html body .header .basket-link .basket-count { background: #fff !important; color: #ff7900 !important; border-color: #ff7900 !important; }/* Card buttons always clickable */
+.lc, .lc * { pointer-events: auto; }
+.lc-actions { position: relative; z-index: 5; }
+.lc .add-basket, .lc .view-label { cursor: pointer; position: relative; z-index: 6; }
+.film-modal:not(.open) { visibility: hidden; pointer-events: none; }/* Home button always on top and clickable */
+.header { pointer-events: auto; }
+.header-right, .home-link { position: relative; z-index: 20; pointer-events: auto; cursor: pointer; }

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galaxy Hub | Samsung phones</title>
+<meta name="description" content="Samsung Galaxy S, Note and more at honest prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-DbM-rKoF.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CbRLJhFh.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="/"><span class="logo-dot"></span>Galaxy Hub</a>
+  <button class="basket-btn" id="basketBtn" aria-label="Open basket"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="badge">0</span></button>
+</header>
+
+<main id="top">
+  <!-- Pinned 3D scroll stage -->
+  <section class="stage" id="stage">
+    <div class="stage-pin">
+      <div class="aurora"></div><video class="scrub" id="scrub" muted playsinline preload="auto"><source src="/assets/video/scroll.mp4" type="video/mp4"></video><div class="scrub-shade"></div>
+      <div class="stage-headline" id="stageHead">
+        <h1>Flagship Samsung.<br><span>Fair prices.</span></h1>
+        <p>Scroll to turn the phone.</p>
+      </div>
+      <div class="stage-grid">
+        <div class="side left" id="sideL">
+          <div class="cap on"><h3>A screen that fills the room</h3><p>Bright, sharp AMOLED that looks as good in sunlight as it does in the dark.</p></div>
+          <div class="cap"><h3>Four lenses, one hand</h3><p>Wide, ultra wide and zoom lenses for the shot you didn't have time to plan.</p></div>
+          <div class="cap"><h3>Made to be used all day</h3><p>Big batteries and fast charging so the phone outlasts your day.</p></div>
+        </div>
+        <div class="phone-wrap"><div class="phone3d" id="phone3d"></div><div class="floor"></div></div>
+        <div class="side right" id="sideR">
+          <div class="cap on"><h3>Edge to edge</h3><p>Slim bezels and a smooth high refresh rate for scrolling that feels liquid.</p></div>
+          <div class="cap"><h3>Zoom that keeps up</h3><p>Pull far-away detail in close without losing the picture.</p></div>
+          <div class="cap"><h3>Note and S Pen</h3><p>Pick the Note line when writing and sketching matter most.</p></div>
+        </div>
+      </div>
+      <div class="progress"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <section class="phones" id="phones">
+    <div class="wrap">
+      <h2>Pick your Galaxy</h2>
+      <p class="lead">Prices in US dollars. Tap a phone to ask about it on WhatsApp.</p>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- Cinematic video band -->
+  <section class="film" id="film">
+    <video id="filmVideo" muted loop playsinline preload="metadata" poster="/assets/video/poster.jpg">
+      <source src="/assets/video/cinematic.mp4" type="video/mp4">
+      <source src="/assets/video/cinematic.webm" type="video/webm">
+    </video>
+    <div class="film-shade"></div>
+    <div class="film-text"><h2>See it move.</h2><p>Real phones. Real light. No filters.</p></div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <h2>Why people buy from us</h2>
+      <div class="why-grid">
+        <div><h3>You see the phone first</h3><p>Come in, hold it, check it. We show you the exact unit you are buying.</p></div>
+        <div><h3>Clear prices</h3><p>The price on the card is the price. Ask us if you want to trade in.</p></div>
+        <div><h3>Help after the sale</h3><p>Setup, data transfer and questions are part of the deal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Found your phone?</h2>
+      <p class="lead">Send us a message and we will reply with availability and colours.</p>
+      <a class="btn big" id="waMain" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer class="foot"><span>Galaxy Hub</span><span>Samsung and Galaxy are trademarks of Samsung Electronics. We are an independent seller.</span></footer>
+
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Your basket">
+  <div class="drawer-head"><h2>Your basket</h2><button class="x" id="closeBasket" aria-label="Close basket">&times;</button></div>
+  <div class="drawer-body" id="basketItems"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><strong id="basketTotal">$0</strong></div>
+    <p class="note" id="basketNote"></p>
+    <a class="btn big full" id="checkout" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <button class="clear" id="clearBasket">Empty basket</button>
+  </div>
+</aside>
+
+</body>
+</html>
+

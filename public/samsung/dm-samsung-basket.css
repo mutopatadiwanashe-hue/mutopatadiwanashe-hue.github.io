@@ -1,0 +1,2 @@
+/* hide the old Samsung floating basket and its panel */
+html body #bk,html body #bkp{display:none!important}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>3D Smartphone Studio</title>
+</head>
+<body>
+  <header id="site-header">
+    <a class="brand" href="#stage"><span class="brand-logo">&#128222;</span><span>DADZA MAFONI</span></a>
+
+    <nav class="desktop-nav">
+      <a href="#stage">HOME</a>
+      <a href="#iphone">IPHONE</a>
+      <a href="#samsung">SAMSUNG</a>
+      <a href="#support">SUPPORT</a>
+      <a href="#contact">CONTACT US</a>
+    </nav>
+
+    <a class="basket-link" href="#basket" aria-label="Shopping basket">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h18l-2 12H5L3 9Z"/>
+        <path d="m8 9 4-6 4 6M8 13v4M12 13v4M16 13v4"/>
+      </svg>
+      <span>BASKET</span>
+      <span class="basket-count" id="basket-count">0</span>
+    </a>
+  </header>
+
+  <section id="stage">
+    <canvas id="studio"></canvas>
+    <canvas id="phone"></canvas>
+  </section>
+
+  <div id="scroll-space"></div>
+
+<section id="highlights">
+  <div class="highlights-heading">
+    <p>DISCOVER WHAT'S NEW</p>
+    <h1>GET THE HIGHLIGHTS.</h1>
+    <span>Explore every detail.</span>
+  </div>
+  <div class="highlights-viewport">
+    <div class="highlights-track">
+      <article class="highlight-panel">
+        <div class="highlight-media"><video autoplay muted loop playsinline><source src="/assets/highlight.webm" type="video/webm"></video></div>
+        <div class="highlight-copy"><p>01 — THE EXPERIENCE</p><h2>Made to impress.</h2></div>
+      </article>
+      <article class="highlight-panel">
+        <div class="highlight-media"><img src="/assets/highlights/17%20promax%20camera%20lense.jpeg" alt="Camera lens"></div>
+        <div class="highlight-copy"><p>02 — CAMERA SYSTEM</p><h2>Every detail in focus.</h2></div>
+      </article>
+      <article class="highlight-panel">
+        <div class="highlight-media"><img src="/assets/highlights/iphone%2017%20promax%20taking%20pictures.jpeg" alt="Photography"></div>
+        <div class="highlight-copy"><p>03 — PHOTOGRAPHY</p><h2>Capture the moment.</h2></div>
+      </article>
+      <article class="highlight-panel">
+        <div class="highlight-media"><img src="/assets/highlights/iphone%2017%20pro%20taking%20video.jpeg" alt="Video recording"></div>
+        <div class="highlight-copy"><p>04 — VIDEO</p><h2>Bring stories to life.</h2></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="next-page"><img class="next-page-picture" src="/assets/highlights/Tadiwanashe.jpeg" alt="Featured image"></section>
+<script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/highlights.js"></script>
+<script type="module" src="/src/highlight-controls.js"></script><script type="module" src="/src/highlight-subtitles.js"></script><script type="module" src="/src/stage-info.js"></script></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

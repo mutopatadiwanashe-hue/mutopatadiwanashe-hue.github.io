@@ -1,0 +1,140 @@
+/* Shared basket styles - DADZA MAFONI */
+.dm-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.dm-overlay.dm-open { opacity: 1; pointer-events: auto; }
+.dm-drawer { position: fixed; top: 0; right: 0; z-index: 1001; width: min(420px, 100vw); height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  color: #fff; font-family: Arial, Helvetica, sans-serif; background: rgba(13,15,18,.94); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  border-left: 1px solid rgba(255,255,255,.1); transform: translateX(105%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.dm-drawer.dm-open { transform: translateX(0); }
+.dm-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 28px 26px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.dm-head p { margin: 0 0 8px; color: #999; font-size: 10px; letter-spacing: 3px; font-weight: 600; }
+.dm-head h3 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -1px; }
+.dm-close { background: none; border: 1px solid rgba(255,255,255,.25); color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer; transition: background .25s, color .25s; }
+.dm-close:hover { background: #fff; color: #080808; }
+.dm-items { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 10px 26px; }
+.dm-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.dm-item img { width: 70px; height: 70px; object-fit: contain; border-radius: 16px; background: radial-gradient(ellipse at 55% 55%, #292c32, #111317 70%); }
+.dm-info { flex: 1; min-width: 0; }
+.dm-info h4 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.dm-qty { display: inline-flex; align-items: center; gap: 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 50px; padding: 3px 6px; }
+.dm-qty button { background: none; border: 0; color: #fff; width: 26px; height: 26px; border-radius: 50%; font-size: 16px; cursor: pointer; transition: background .2s; }
+.dm-qty button:hover { background: rgba(255,255,255,.15); }
+.dm-qty span { min-width: 14px; text-align: center; font-size: 13px; font-weight: 600; }
+.dm-remove { background: none; border: 0; color: #888; font-size: 22px; cursor: pointer; transition: color .2s; }
+.dm-remove:hover { color: #ff7900; }
+.dm-empty { text-align: center; padding: 70px 10px; color: #aaa; }
+.dm-empty p { margin: 0 0 22px; font-size: 15px; }
+.dm-empty a { color: #ff7900; text-decoration: none; font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+.dm-foot { padding: 20px 26px 28px; border-top: 1px solid rgba(255,255,255,.08); }
+.dm-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.dm-total span { color: #999; font-size: 10px; letter-spacing: 3px; font-weight: 600; }
+.dm-total strong { font-size: 14px; letter-spacing: 1px; color: #ff7900; }
+.dm-note { color: #888; font-size: 12px; line-height: 1.6; margin: 0 0 18px; }
+.dm-send { width: 100%; padding: 16px; border: 0; border-radius: 50px; background: #fff; color: #080808; font-size: 12px; font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: transform .3s, box-shadow .3s, background .3s; }
+.dm-send:hover { transform: translateY(-3px); background: #e8edf5; box-shadow: 0 12px 35px rgba(220,230,255,.2); }
+.dm-send span { color: #ff7900; }
+.dm-clear { width: 100%; margin-top: 10px; padding: 12px; background: none; border: 0; color: #888; font-size: 10px; letter-spacing: 2px; font-weight: 600; cursor: pointer; }
+.dm-clear:hover { color: #fff; }
+.dm-toast { position: fixed; left: 50%; bottom: 34px; z-index: 1002; transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+  background: rgba(13,15,18,.95); color: #fff; border: 1px solid rgba(255,255,255,.15); border-left: 3px solid #ff7900; border-radius: 14px;
+  padding: 14px 22px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: 1px; font-weight: 600; transition: opacity .35s, transform .35s; }
+.dm-toast.dm-show { opacity: 1; transform: translate(-50%, 0); }
+.dm-fly { position: fixed; z-index: 1003; margin: 0; pointer-events: none; object-fit: contain; border-radius: 16px; }
+@keyframes dm-bump { 0%,100% { transform: scale(1); } 40% { transform: scale(1.22); } }
+.basket-link.dm-bump { animation: dm-bump .5s ease; }
+/* iPhone page header + add button */
+.header-right { display: flex; align-items: center; gap: 34px; }
+.header-right .basket-link { display: flex; align-items: center; gap: 9px; color: #ff7900; text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; }
+.header-right .basket-link svg { width: 21px; height: 21px; fill: none; stroke: #ff7900; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.header-right .basket-count { min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #ff7900; color: #fff; font-size: 10px; letter-spacing: 0; }
+.phone-info { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.phone-info h3, .phone-info .phone-price { width: 100%; }
+.add-basket { cursor: pointer; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 50px; padding: 11px 20px;
+  font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; transition: background .3s, color .3s, border-color .3s, transform .3s; }
+.add-basket span { color: #ff7900; margin-left: 4px; font-size: 14px; }
+.add-basket:hover { background: #ff7900; border-color: #ff7900; transform: translateY(-2px); }
+.add-basket:hover span { color: #fff; }
+@media (max-width: 700px) {
+  .header-right { gap: 14px; }
+  .header-right .basket-link span:nth-child(2) { display: none; }
+}/* ============================================================
+   SMALL ORANGE BASKET + "THROWN IN" ANIMATION
+   ============================================================ */
+.basket-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #ff7900 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(255,121,0,.45);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.basket-link:hover { transform: scale(1.08); box-shadow: 0 8px 24px rgba(255,121,0,.65); }
+.basket-link svg { width: 17px !important; height: 17px !important; stroke: #fff !important; fill: none !important; }
+.basket-link > span:not(.basket-count) { display: none !important; }
+.basket-link .basket-count {
+  position: absolute !important;
+  top: -6px !important;
+  right: -6px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 4px;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50px !important;
+  background: #fff !important;
+  color: #ff7900 !important;
+  border: 1.5px solid #ff7900 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  line-height: 1;
+}
+/* catch: the basket squashes when the phone lands, then bounces */
+@keyframes dm-bump {
+  0%   { transform: scale(1) rotate(0); }
+  20%  { transform: scale(.78, .86) rotate(-10deg); }
+  45%  { transform: scale(1.3, 1.2) rotate(8deg); }
+  70%  { transform: scale(.94) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.basket-link.dm-bump { animation: dm-bump .65s cubic-bezier(.3,1.4,.5,1); }
+.basket-link.dm-bump .basket-count { animation: dm-count .65s ease; }
+@keyframes dm-count { 0%,100% { transform: scale(1); } 45% { transform: scale(1.6); } }
+/* orange ripple ring */
+.basket-link.dm-bump::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #ff7900;
+  animation: dm-ring .8s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes dm-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+/* "+1" drops out of the basket */
+.dm-plus {
+  position: fixed;
+  z-index: 1004;
+  transform: translateX(-50%);
+  background: #ff7900;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  pointer-events: none;
+  animation: dm-plus 1s ease-out forwards;
+}
+@keyframes dm-plus {
+  0%   { opacity: 0; transform: translate(-50%, -8px) scale(.4); }
+  25%  { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, 28px) scale(1); }
+}

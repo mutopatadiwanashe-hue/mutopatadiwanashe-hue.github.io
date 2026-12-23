@@ -1,0 +1,1521 @@
+
+/* =========================================================
+   DADZA MAFONI — SAMSUNG PREMIUM PHONE EXPERIENCE
+   Unified styling and sequential 3D page flipping
+========================================================= */
+
+:root {
+  --ink: #08090b;
+  --deep: #111317;
+  --text: #fff;
+  --mute: #aaa;
+  --line: rgba(255,255,255,.08);
+  --ice: #d6dae3;
+  --amber: #ff7900;
+  --cobalt: #ff7900;
+  --dmg: 14vh;
+}
+
+/* GLOBAL */
+html {
+  scroll-snap-type: none !important;
+  scroll-behavior: smooth;
+}
+
+html body {
+  background: #08090b !important;
+  color: #fff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html body h2,
+html body h3,
+html body .chip,
+html body .btn,
+html body .card .meta p {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html body h2,
+html body h3 {
+  letter-spacing: -1px;
+}
+
+html body main,
+html body #top {
+  overflow: visible !important;
+}
+
+/* ORIGINAL PHONE CARDS */
+html body .card {
+  background: #111317 !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 18px 45px rgba(0,0,0,.35) !important;
+}
+
+html body .card .meta h3 {
+  color: #fff !important;
+}
+
+html body .card .price {
+  color: #ff7900 !important;
+  font-weight: 700;
+}
+
+/* FILTER CHIPS */
+html body .chip {
+  background: #fff !important;
+  color: #0d1016 !important;
+  border: 1px solid rgba(0,0,0,.14) !important;
+}
+
+html body .chip.on,
+html body .chip:hover {
+  background: #ff7900 !important;
+  border-color: #ff7900 !important;
+  color: #fff !important;
+}
+
+/* BASKET */
+html body #bk,
+html body #bk.open,
+html body > .basket-btn,
+html body > button[id="bk"] {
+  display: none !important;
+}
+
+/* SEARCH */
+html body .dm-search {
+  display: block;
+  width: min(560px,100%);
+  margin: 0 auto 22px;
+  padding: 15px 22px;
+  background: #fff !important;
+  color: #0d1016 !important;
+  border: 1px solid rgba(0,0,0,.14) !important;
+  border-radius: 999px;
+  font: 16px Inter,Arial,sans-serif;
+  outline: none;
+  transition: border-color .25s,box-shadow .25s;
+}
+
+html body .dm-search::placeholder {
+  color: #6d717a !important;
+}
+
+html body .dm-search:focus {
+  border-color: #ff7900 !important;
+  box-shadow: 0 0 0 4px rgba(255,121,0,.18);
+}
+
+/* SECTION TYPOGRAPHY */
+html body .phones,
+html body .film-text,
+html body .why,
+html body .contact,
+html body .foot,
+html body .phones *,
+html body .why *,
+html body .contact *,
+html body .foot *,
+html body .film-text * {
+  font-family: Inter,"Segoe UI",system-ui,sans-serif !important;
+}
+
+html body .phones h2,
+html body .why h2,
+html body .contact h2,
+html body .film-text p {
+  letter-spacing: -.03em;
+  font-weight: 700;
+}
+
+/* PHONE CATALOG BACKGROUND */
+html body .phones {
+  position: relative;
+  z-index: 1;
+  overflow: visible !important;
+  padding-bottom: 0 !important;
+  background: linear-gradient(
+    180deg,
+    #c7c9ce 0%,
+    #d9dbe0 45%,
+    #c7c9ce 100%
+  ) !important;
+  color: #0d1016 !important;
+}
+
+html body .phones h2,
+html body .phones .wrap > p,
+html body .phones .lead {
+  color: #0d1016 !important;
+  -webkit-text-fill-color: #0d1016 !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+html body.dm-paged #grid {
+  display: none !important;
+}
+
+/* WHY SECTION */
+html body .why {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+html body .why > .wrap,
+html body .contact > .wrap {
+  width: 100%;
+}
+
+html body .why h2,
+html body .why h3,
+html body .why h4 {
+  color: #1d1d1f !important;
+  -webkit-text-fill-color: #1d1d1f !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+html body .why p,
+html body .why li,
+html body .why span {
+  color: #424245 !important;
+  text-shadow: none !important;
+}
+
+/* CONTACT */
+html body .contact {
+  background: #08090b !important;
+  color: #fff !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+/* FOOTER */
+html body .foot {
+  background: #000 !important;
+  color: #aaa !important;
+}
+
+/* CINEMATIC TEXT */
+html body .film-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+html body .dm-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+html body .dm-cta a {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .25s,background .25s,border-color .25s;
+}
+
+html body .dm-cta a.dm-primary {
+  background: #ff7900;
+  color: #fff;
+  border: 1px solid #ff7900;
+}
+
+html body .dm-cta a.dm-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.7);
+}
+
+html body .dm-cta a:hover {
+  transform: translateY(-2px);
+}
+
+html body .dm-cta a.dm-primary:hover {
+  background: #e56600;
+  border-color: #e56600;
+}
+
+html body .dm-cta a.dm-ghost:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* EMPTY SEARCH MESSAGE */
+html body .dm-empty-msg {
+  color: #262b35;
+  text-align: center;
+  font-size: 18px;
+  padding: 60px 0;
+}
+
+/* =========================================================
+   HORIZONTAL PHONE RANGE
+========================================================= */
+
+html body .dm-range {
+  padding: 30px 0 70px;
+}
+
+html body .dm-range-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  width: min(1180px,calc(100% - 32px));
+  margin: 0 auto 6px;
+}
+
+html body .dm-range-head h3 {
+  margin: 0;
+  font-size: clamp(24px,3.2vw,38px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: #0d1016;
+}
+
+html body .dm-range-head p {
+  margin: 6px 0 0;
+  color: #4a4f59;
+  font-size: 14px;
+}
+
+html body .dm-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+html body .dm-arrows button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.22);
+  background: #fff;
+  color: #0d1016;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background .25s,color .25s,border-color .25s;
+}
+
+html body .dm-arrows button:hover {
+  background: #ff7900;
+  color: #fff;
+  border-color: #ff7900;
+}
+
+html body .dm-rail {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto !important;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding: 16px max(16px,calc((100% - 1180px)/2)) 28px;
+  scrollbar-width: thin;
+}
+
+html body .dm-tile {
+  flex: 0 0 clamp(190px,22vw,250px);
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 14px 18px;
+  border-radius: 24px;
+  background: linear-gradient(160deg,#fff,#eef0f4);
+  box-shadow: 0 18px 40px rgba(20,25,40,.18);
+  color: #0d1016;
+  text-align: center;
+  transition: transform .3s ease,box-shadow .3s ease;
+  will-change: transform;
+}
+
+html body .dm-tile:hover {
+  box-shadow: 0 28px 60px rgba(20,25,40,.28);
+}
+
+html body .dm-tile h4 {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #0d1016;
+}
+
+html body .dm-sub {
+  color: #555a64;
+  font-size: 12px;
+}
+
+html body .dm-pr {
+  color: #ff7900;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+html body .dm-tile button {
+  margin-top: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #0d1016;
+  background: #0d1016;
+  color: #fff;
+  font: 700 11px Inter,Arial,sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .25s,border-color .25s,transform .25s;
+}
+
+html body .dm-tile button:hover {
+  background: #ff7900;
+  border-color: #ff7900;
+  transform: translateY(-2px);
+}
+
+html body .dm-flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: #ff7900;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* RANGE PHONE IMAGES */
+html body .dm-pic {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+html body .dm-pic::before {
+  content: "";
+  position: absolute;
+  inset: 6% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle,var(--c1,#ff7900),transparent 68%);
+  opacity: .32;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+html body .dm-pic::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 2%;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,rgba(0,0,0,.3),transparent 70%);
+  pointer-events: none;
+}
+
+html body .dm-pic img {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  z-index: 1;
+  width: 88%;
+  height: 92%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+  object-position: center center;
+  rotate: 0deg;
+  filter: drop-shadow(0 18px 18px rgba(0,0,0,.32));
+  transition: transform .4s ease;
+}
+
+html body .dm-tile:hover .dm-pic img {
+  transform: scale(1.05) translateY(-4px);
+}
+
+/* PHONE IMAGE FALLBACK */
+html body .dm-ph {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 88%;
+  aspect-ratio: 9/18;
+  border-radius: 24px;
+  background: linear-gradient(160deg,#2a2f3a,#0d1016);
+  border: 3px solid #444a57;
+  box-shadow: 0 22px 34px rgba(0,0,0,.3);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  font: 700 12px Inter,Arial,sans-serif;
+}
+
+html body .dm-ph i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #ff7900;
+  display: block;
+}
+
+/* =========================================================
+   FEATURED PHONE DETAIL CARDS
+========================================================= */
+
+html body .dm-featcard {
+  width: min(1120px,100%);
+  max-height: calc(100vh - 110px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 30px;
+  align-items: center;
+  padding: 26px 34px;
+  border-radius: 30px;
+  background: linear-gradient(160deg,#fff,#eef0f4);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 40px 90px rgba(20,25,40,.28),0 0 0 1px rgba(0,0,0,.05);
+  color: #0d1016;
+  overflow: hidden;
+  transition: transform .25s ease-out;
+  will-change: transform;
+}
+
+html body .dm-stage {
+  position: relative;
+  height: min(58vh,520px);
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+html body .dm-stage::before {
+  content: "";
+  position: absolute;
+  inset: 4% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,var(--c1,#ff7900),transparent 66%);
+  opacity: .34;
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+html body .dm-stage::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 1%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,rgba(0,0,0,.32),transparent 70%);
+  pointer-events: none;
+}
+
+html body .dm-stage img {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  z-index: 1;
+  width: 88%;
+  height: 92%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+  object-position: center center;
+  rotate: 0deg;
+  filter: drop-shadow(0 30px 30px rgba(0,0,0,.34));
+  animation: dmFloat 5s ease-in-out infinite;
+}
+
+html body .dm-stage .dm-ph {
+  height: 90%;
+  max-width: 70%;
+  font-size: 16px;
+}
+
+@keyframes dmFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* PHONE INFORMATION */
+html body .dm-fbody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+html body .dm-eyebrow {
+  margin: 0;
+  color: #ff7900;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+html body .dm-fbody h3 {
+  margin: 0;
+  font-size: clamp(28px,4vw,52px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+  color: #0d1016;
+}
+
+html body .dm-fsub {
+  margin: 0;
+  color: #555a64;
+  font-size: 15px;
+}
+
+html body .dm-fprice {
+  margin: 2px 0 0;
+  color: #ff7900;
+  font-size: clamp(26px,3vw,38px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+html body .dm-blurb {
+  margin: 0;
+  color: #424245;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 46ch;
+}
+
+/* PHONE SPECIFICATIONS */
+html body .dm-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 6px 0 0;
+}
+
+html body .dm-spec {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,.05);
+}
+
+html body .dm-spec b {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #6d717a;
+}
+
+html body .dm-spec span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0d1016;
+}
+
+/* PHONE ACTION BUTTONS */
+html body .dm-fcta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+html body .dm-fcta button,
+html body .dm-fcta a {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font: 700 13px Inter,Arial,sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s,background .25s,color .25s,border-color .25s;
+}
+
+html body .dm-fcta .dm-go {
+  background: #ff7900;
+  color: #fff;
+  border: 1px solid #ff7900;
+}
+
+html body .dm-fcta .dm-go:hover {
+  background: #e56600;
+  border-color: #e56600;
+  transform: translateY(-2px);
+}
+
+html body .dm-fcta .dm-wa {
+  background: transparent;
+  color: #0d1016;
+  border: 1px solid rgba(0,0,0,.35);
+}
+
+html body .dm-fcta .dm-wa:hover {
+  background: #0d1016;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* INFORMATION LAYOUT */
+html body .dm-above {
+  display: none !important;
+}
+
+html body .dm-page {
+  gap: 12px;
+}
+
+html body .dm-featcard {
+  position: relative;
+}
+
+html body .dm-featcard::before {
+  content: attr(data-name);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: clamp(60px,12vw,170px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1;
+  color: rgba(13,16,22,.05);
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html body .dm-fhead {
+  order: 2;
+  font-size: clamp(22px,3vw,40px);
+}
+
+html body .dm-infobelow {
+  order: 3;
+  width: min(1200px,100%);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.5fr);
+  grid-template-areas:
+    "eyebrow blurb"
+    "name specs"
+    "sub specs"
+    "price specs"
+    "cta specs";
+  column-gap: 44px;
+  row-gap: 6px;
+  align-content: start;
+}
+
+html body .dm-infobelow .dm-eyebrow {
+  grid-area: eyebrow;
+}
+
+html body .dm-infobelow h3 {
+  grid-area: name;
+  font-size: clamp(26px,3.4vw,48px);
+}
+
+html body .dm-infobelow .dm-fsub {
+  grid-area: sub;
+}
+
+html body .dm-infobelow .dm-fprice {
+  grid-area: price;
+  font-size: clamp(26px,3vw,40px);
+}
+
+html body .dm-infobelow .dm-blurb {
+  grid-area: blurb;
+  max-width: none;
+  margin: 0 0 4px;
+}
+
+html body .dm-infobelow .dm-specs {
+  grid-area: specs;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px 22px;
+  margin: 0;
+  align-content: start;
+}
+
+html body .dm-infobelow .dm-spec {
+  background: none;
+  border: 0;
+  border-top: 2px solid rgba(13,16,22,.2);
+  box-shadow: none;
+  border-radius: 0;
+  padding: 10px 2px 4px;
+}
+
+html body .dm-infobelow .dm-spec span {
+  font-size: 15px;
+}
+
+html body .dm-infobelow .dm-fcta {
+  grid-area: cta;
+  margin-top: 8px;
+}
+
+html body .dm-below {
+  order: 4;
+}
+
+/* =========================================================
+   UNIFIED PAGE-FLIP SYSTEM
+========================================================= */
+
+/* Outer grey frame */
+html body .dm-pages {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: calc(100% - 40px) !important;
+  max-width: 1240px !important;
+  margin: 36px auto !important;
+  padding: 18px !important;
+  background: #b8b8b8 !important;
+  border: 2px solid #999 !important;
+  border-radius: 38px !important;
+  box-shadow: 0 22px 55px rgba(0,0,0,.18) !important;
+  perspective: 1600px !important;
+  perspective-origin: 50% 20% !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+}
+
+/* Individual page slots */
+html body .dm-pages > .dm-slot {
+  display: block !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 560px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* White page */
+html body .dm-slot > .dm-page {
+  position: sticky !important;
+  top: 8vh !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  height: 84vh !important;
+  min-height: 480px !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  padding: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #fff !important;
+  border: 1px solid #e7e7e7 !important;
+  border-radius: 30px !important;
+  overflow: hidden !important;
+  box-shadow: 0 16px 35px rgba(0,0,0,.16) !important;
+  transform-origin: 50% 0% !important;
+  transform-style: preserve-3d !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  transition: none !important;
+  will-change: transform !important;
+  opacity: 1 !important;
+}
+
+/* Page content wrapper */
+html body .dm-slot > .dm-page > .dm-page-content {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Range page */
+html body .dm-slot > .dm-range-page {
+  justify-content: center !important;
+}
+
+html body .dm-range-page .dm-page-content {
+  justify-content: center !important;
+}
+
+/* Keep phone detail cards at their existing dimensions */
+html body .dm-slot .dm-featcard {
+  border-radius: 26px !important;
+  background: #fff !important;
+}
+
+/* Lower sections are placed inside their own pages */
+html body .dm-lower-slot .film,
+html body .dm-lower-slot .why,
+html body .dm-lower-slot .contact,
+html body .dm-lower-slot .foot {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: auto !important;
+  width: 100% !important;
+  min-height: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+
+html body .dm-lower-slot > .dm-page {
+  padding: 0 !important;
+}
+
+html body .dm-lower-slot .film,
+html body .dm-lower-slot .why,
+html body .dm-lower-slot .contact,
+html body .dm-lower-slot .foot {
+  overflow: hidden !important;
+}
+
+/* Preserve cinematic video inside its page */
+html body .dm-lower-slot .film video {
+  max-width: 100%;
+}
+
+/* Rounded page edges */
+html body .dm-slot > .dm-page,
+html body .dm-slot > .dm-page::before,
+html body .dm-slot > .dm-page::after {
+  border-radius: 30px;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+========================================================= */
+
+@media (max-height: 780px) {
+  html body .dm-blurb {
+    display: none;
+  }
+
+  html body .dm-stage {
+    height: min(50vh,420px);
+  }
+}
+
+@media (max-height: 680px) {
+  html body .dm-below {
+    display: none;
+  }
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 820px) {
+  html body .dm-pages {
+    width: calc(100% - 20px) !important;
+    padding: 9px !important;
+    border-radius: 27px !important;
+  }
+
+  html body .dm-pages > .dm-slot {
+    height: 100vh !important;
+    min-height: 480px !important;
+  }
+
+  html body .dm-slot > .dm-page {
+    top: 7vh !important;
+    height: 84vh !important;
+    min-height: 420px !important;
+    padding: 10px !important;
+    border-radius: 22px !important;
+  }
+
+  html body .dm-featcard {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 22px !important;
+  }
+
+  html body .dm-stage {
+    height: clamp(130px,calc(100vh - 540px),260px);
+  }
+
+  html body .dm-fbody {
+    gap: 6px;
+  }
+
+  html body .dm-blurb {
+    display: none;
+  }
+
+  html body .dm-specs {
+    gap: 6px;
+  }
+
+  html body .dm-spec {
+    padding: 7px 10px;
+  }
+
+  html body .dm-spec span {
+    font-size: 12px;
+  }
+
+  html body .dm-fcta button,
+  html body .dm-fcta a {
+    padding: 11px 18px;
+    font-size: 12px;
+  }
+
+  html body .dm-tile {
+    flex-basis: 170px;
+  }
+
+  html body .dm-pic {
+    height: 160px;
+  }
+
+  html body .dm-stage img,
+  html body .dm-pic img {
+    top: 3%;
+    left: 5%;
+    width: 90%;
+    height: 94%;
+  }
+
+  html body .dm-infobelow {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "eyebrow"
+      "name"
+      "sub"
+      "price"
+      "specs"
+      "cta";
+    row-gap: 4px;
+  }
+
+  html body .dm-infobelow .dm-blurb {
+    display: none;
+  }
+
+  html body .dm-infobelow .dm-specs {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 6px 14px;
+  }
+
+  html body .dm-infobelow .dm-spec:nth-child(n+5) {
+    display: none;
+  }
+
+  html body .dm-infobelow .dm-spec span {
+    font-size: 13px;
+  }
+
+  html body .dm-infobelow h3 {
+    font-size: clamp(24px,7vw,32px);
+  }
+
+  html body .dm-featcard::before {
+    font-size: clamp(48px,12vw,90px);
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  html body .dm-featcard {
+    width: 100% !important;
+    padding: 14px !important;
+    border-radius: 22px !important;
+  }
+
+  html body .dm-stage {
+    height: clamp(180px,30vh,260px);
+  }
+
+  html body .dm-slot > .dm-page {
+    border-radius: 22px !important;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html body .dm-stage img {
+    animation: none !important;
+  }
+}
+
+/* DM — SECOND SECTION: HORIZONTAL SAMSUNG CATALOGUE */
+html body .dm-pages > .dm-range-section {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto 45px !important;
+  padding: 45px 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  perspective: none !important;
+  overflow: visible !important;
+  z-index: 5 !important;
+}
+
+html body .dm-pages > .dm-range-section .dm-range {
+  position: relative !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body .dm-pages > .dm-range-section .dm-rail {
+  display: flex !important;
+  flex-direction: row !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+html body .dm-pages > .dm-range-section .dm-tile {
+  flex: 0 0 250px !important;
+}
+
+/* =========================================
+   DADZA MAFONI — 3D VIDEO INFORMATION DISPLAY
+   Information positioned BELOW the phone
+   ========================================= */
+
+html body #stage .stage-pin {
+  background: #000 !important;
+}
+
+html body #stage .stage-grid {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 8% !important;
+  top: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(850px, 90%) !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 35px !important;
+  z-index: 8 !important;
+  pointer-events: none !important;
+  text-align: center !important;
+}
+
+html body #stage .stage-grid .side {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  text-align: center !important;
+}
+
+html body #stage .stage-grid .cap {
+  display: none !important;
+  position: relative !important;
+  padding: 12px 18px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+
+html body #stage .stage-grid .cap.on {
+  display: block !important;
+  opacity: 1 !important;
+  animation: dmInfoReveal .65s ease both !important;
+}
+
+html body #stage .stage-grid .cap h3 {
+  color: #fff !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(17px, 2vw, 25px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.5px !important;
+  margin: 0 0 9px !important;
+}
+
+html body #stage .stage-grid .cap p {
+  color: rgba(255,255,255,.75) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(12px, 1.2vw, 15px) !important;
+  line-height: 1.7 !important;
+  margin: 0 auto !important;
+  max-width: 340px !important;
+}
+
+@keyframes dmInfoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile positioning */
+@media (max-width: 650px) {
+  html body #stage .stage-grid {
+    bottom: 7% !important;
+    width: 94% !important;
+    gap: 5px !important;
+  }
+
+  html body #stage .stage-grid .cap {
+    padding: 8px 5px !important;
+  }
+
+  html body #stage .stage-grid .cap h3 {
+    font-size: 14px !important;
+  }
+
+  html body #stage .stage-grid .cap p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+
+  box-shadow: none !important;
+}
+
+html body #stage .stage-grid .cap.on {
+  display: block !important;
+  animation: dmGalaxyInfoIn .6s ease both !important;
+}
+
+html body #stage .stage-grid .cap h3 {
+  color: #fff !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(17px, 2vw, 25px) !important;
+  font-weight: 700 !important;
+  margin: 0 0 9px !important;
+  letter-spacing: -.4px !important;
+}
+
+html body #stage .stage-grid .cap p {
+  color: rgba(255,255,255,.76) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(12px, 1.2vw, 15px) !important;
+  line-height: 1.65 !important;
+  max-width: 360px !important;
+  margin: 0 auto !important;
+}
+
+@keyframes dmGalaxyInfoIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:650px) {
+  html body #stage .stage-grid {
+    bottom: 5% !important;
+    width: 96% !important;
+    gap: 4px !important;
+  }
+
+  html body #stage .stage-grid .side {
+    width: 50% !important;
+  }
+
+  html body #stage .stage-grid .cap {
+    padding: 6px 4px !important;
+  }
+
+  html body #stage .stage-grid .cap h3 {
+    font-size: 13px !important;
+  }
+
+  html body #stage .stage-grid .cap p {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* ==========================================
+   EMERGENCY REPAIR — RESTORE SAMSUNG 3D VIDEO
+   ========================================== */
+
+html body #stage,
+html body #stage .stage-pin {
+  background: #000 !important;
+}
+
+html body #stage .stage-pin {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+html body #stage video#scrub.scrub {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 1 !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+html body #stage .aurora {
+  z-index: 0 !important;
+}
+
+html body #stage #stageHead {
+  z-index: 3 !important;
+}
+
+html body #stage .stage-grid {
+  z-index: 20 !important;
+}
+
+html body #stage .progress {
+  z-index: 25 !important;
+}
+
+/* =========================================================
+   DADZA MAFONI — FINAL SAMSUNG 3D FEATURE EXPERIENCE
+   Scroll-synchronised information beneath the 3D video
+========================================================= */
+
+html body #stage,
+html body #stage .stage-pin {
+  background: #000 !important;
+}
+
+html body #stage .stage-pin {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  overflow: hidden !important;
+  perspective: 1200px !important;
+}
+
+/* Preserve the original video */
+html body #stage video#scrub {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 1 !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+/* Headline remains above the video */
+html body #stage #stageHead {
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+/* Feature information panel */
+html body #stage .stage-grid {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: 5% !important;
+  width: min(900px, 92%) !important;
+  transform: translateX(-50%) !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  align-items: end !important;
+  z-index: 12 !important;
+  perspective: 1000px !important;
+  pointer-events: none !important;
+}
+
+/* Feature columns */
+html body #stage .stage-grid .side {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  text-align: center !important;
+  transform-style: preserve-3d !important;
+}
+
+/* Hidden feature descriptions */
+html body #stage .stage-grid .cap {
+  display: none !important;
+  box-sizing: border-box !important;
+  padding: 17px 20px !important;
+  background: linear-gradient(
+    145deg,
+    rgba(24,24,27,.82),
+    rgba(5,5,5,.62)
+  ) !important;
+  border: 1px solid rgba(255,121,0,.22) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 15px 45px rgba(0,0,0,.32) !important;
+  opacity: 0 !important;
+  transform: perspective(900px) rotateX(24deg) translateY(35px) translateZ(-60px) !important;
+  transform-origin: center bottom !important;
+  backface-visibility: hidden !important;
+}
+
+/* Active feature — 3D entrance */
+html body #stage .stage-grid .cap.on {
+  display: block !important;
+  opacity: 1 !important;
+  animation: dmGalaxy3DFeature .75s cubic-bezier(.2,.75,.25,1) both !important;
+}
+
+@keyframes dmGalaxy3DFeature {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(28deg) translateY(38px) translateZ(-90px);
+    filter: blur(5px);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(-3deg) translateY(-3px) translateZ(12px);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0) translateY(0) translateZ(0);
+    filter: blur(0);
+  }
+}
+
+/* Orange feature label */
+html body #stage .stage-grid .cap h3 {
+  color: #fff !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(17px, 2vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.5px !important;
+  margin: 0 0 9px !important;
+}
+
+html body #stage .stage-grid .cap h3::before {
+  content: "GALAXY EXPERIENCE";
+  display: block;
+  margin-bottom: 10px;
+  color: #ff7900;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+/* Feature description */
+html body #stage .stage-grid .cap p {
+  color: rgba(255,255,255,.78) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(12px, 1.15vw, 14px) !important;
+  line-height: 1.65 !important;
+  max-width: 390px !important;
+  margin: 0 auto !important;
+}
+
+/* Scroll progress */
+html body #stage .progress {
+  z-index: 25 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  html body #stage .stage-grid {
+    width: 94% !important;
+    bottom: 4% !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  html body #stage .stage-grid .cap {
+    padding: 10px 13px !important;
+    border-radius: 13px !important;
+  }
+
+  html body #stage .stage-grid .cap h3 {
+    font-size: 15px !important;
+    margin-bottom: 5px !important;
+  }
+
+  html body #stage .stage-grid .cap h3::before {
+    font-size: 8px;
+    margin-bottom: 5px;
+  }
+
+  html body #stage .stage-grid .cap p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html body #stage .stage-grid .cap.on {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
